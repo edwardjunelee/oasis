@@ -586,19 +586,20 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
       <div class="money-head">
         <span class="eyebrow">The numbers</span>
         <h3>Revenue is not profit</h3>
-        <p class='lede'>The revenue test favors the lowest tested price. Profit is revenue minus cost, so a higher cost per bundle pushes the best price up. Change the inputs to see which tested price earns the most from these 39 respondents, and how many bundles cover the startup costs.</p>
+        <p class='lede'>The total revenue test picks the lowest tested price, but it ignores what each bundle costs to make. Profit is revenue minus cost. Our costs stay fixed at $18 per bundle and $48,000 up front (see Financials), so pick a selling price to see what changes.</p>
       </div>
       <div class="money-grid">
-        <div><span class='lbl'>Fixed costs</span><input id='startup' type='number' min='0' step='500' value='48000' aria-label='Fixed costs in dollars'><p>Our estimate: molds, electronics design and certification, launch marketing.</p></div>
-        <div><span class='lbl'>Cost per bundle</span><span class='num' id='costOut'>$18.00</span><input id='cost' type='range' min='0' max='24' step='0.25' value='18' aria-label='Cost to make one bundle in dollars'><div class='presets'><button class='chip' type='button' data-c='8' aria-pressed='false'>$8</button><button class='chip' type='button' data-c='12' aria-pressed='false'>$12</button><button class='chip' type='button' data-c='18' aria-pressed='true'>$18 our estimate</button></div><p>See the cost breakdown under Financials.</p></div>
-        <div><span class='lbl'>Selling price</span><select id='price' aria-label='Selling price'><option value='19.99'>$19.99</option><option value='23.99'>$23.99</option><option value='29.99' selected>$29.99</option></select><p>The three prices we tested.</p></div>
-        <div><span class='lbl'>Break-even</span><span class='num' id='beOut'>4,004 bundles</span><p id='beNote'>Startup costs ÷ profit per bundle</p></div>
+        <div><span class='lbl'>Selling price</span><div class='presets' role='group' aria-label='Selling price'><button class='chip' type='button' data-p='19.99' aria-pressed='false'>$19.99</button><button class='chip' type='button' data-p='23.99' aria-pressed='false'>$23.99</button><button class='chip' type='button' data-p='29.99' aria-pressed='true'>$29.99</button></div><p>The three prices we tested.</p></div>
+        <div><span class='lbl'>Revenue</span><span class='num' id='revOut'>$419.86</span><p id='revNote'>14 of 39 buy at $29.99</p></div>
+        <div><span class='lbl'>Profit</span><span class='num' id='profOut'>$167.86</span><p id='profNote'>Revenue minus 14 × $18 to make them</p></div>
+        <div><span class='lbl'>Break-even</span><span class='num' id='beOut'>4,004 bundles</span><p id='beNote'>$48,000 ÷ $11.99 kept per bundle</p></div>
       </div>
       <figure class='fig' style='background:var(--ink)'>
-        <svg id='fig-profit' viewBox='0 0 560 250' role='img' aria-label='Profit from the 39 respondents at each tested price for the chosen cost per bundle'></svg>
-        <figcaption id='profitNote'></figcaption>
+        <svg id='fig-profit' viewBox='0 0 560 270' role='img' aria-label='Revenue and profit from the 39 respondents at each tested price, with each bundle costing $18'></svg>
+        <div class='key'><span><i style='background:var(--sage);opacity:.35'></i>Revenue</span><span><i style='background:var(--sage)'></i>Profit after $18 per bundle</span></div>
+        <figcaption>From the 39 survey answers. $19.99 brings in the most revenue, but $29.99 leaves the most profit.</figcaption>
       </figure>
-      <p class='note'>Switch points: $19.99 earns the most profit while a bundle costs under $7.99 to make, $23.99 between $7.99 and $11.99, and $29.99 above $11.99. One supplier guide puts an insulated steel bottle alone at $9 to $12 delivered on a 1,000-unit order, before any sensor, display, battery or pad.<sup class='fn'><a href='#src-5'>[5]</a></sup> It gives no method or date, so read it as a rough floor. HidrateSpark listed its smart bottles at $60 and $80 in 2022.<sup class='fn'><a href='#src-6'>[6]</a></sup> Our full bundle is estimated at $18, above both switch points, so we launch at $29.99.</p>
+      <p class='note'>Profit depends on cost. $19.99 would earn the most profit only if a bundle cost under $7.99 to make, and $23.99 only between $7.99 and $11.99. Our estimate of $18 is above both, so we launch at $29.99.</p>
 
       <div class='sub fin' id='financials' style='margin-top:40px'>
         <span class='eyebrow'>Financials · planning estimates</span>
@@ -953,45 +954,39 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     });
   })();
 
-  const prof = $('fig-profit');
-  const drawProfit = c => {
+  const prof = $('fig-profit'), C = 18, FIXED = 48000;
+  const drawProfit = sel => {
     prof.innerHTML = '';
-    const W = 560, H = 250;
-    const vals = P.map((p, i) => (p - c) * Q[i]);
-    const best = vals.indexOf(Math.max.apply(null, vals));
-    const a = axes(prof, {W, H, L: 52, R: 16, T: 18, B: 36, xmin: 0, xmax: 3, ymin: 0, ymax: 600, xt: [], yt: [0, 200, 400, 600]});
-    vals.forEach((v, i) => {
-      const cx = a.sx(i + 0.5), h = Math.max(v, 0);
-      mk(prof, 'rect', {x: cx - 45, y: a.sy(h), width: 90, height: a.sy(0) - a.sy(h), rx: 4, style: 'fill:var(--sage);opacity:' + (i === best ? 1 : 0.4)});
-      mk(prof, 'text', {x: cx, y: a.sy(h) - 6, 'text-anchor': 'middle', class: 'hi'}, money(v));
-      mk(prof, 'text', {x: cx, y: H - 14, 'text-anchor': 'middle'}, usd(P[i]) + (i === best ? ' · best' : ''));
+    const W = 560, H = 270;
+    const a = axes(prof, {W, H, L: 52, R: 16, T: 18, B: 40, xmin: 0, xmax: 3, ymin: 0, ymax: 600, xt: [], yt: [0, 200, 400, 600]});
+    P.forEach((p, i) => {
+      const cx = a.sx(i + 0.5), rev = p * Q[i], pr = (p - C) * Q[i], on = i === sel;
+      mk(prof, 'rect', {x: cx - 52, y: a.sy(rev), width: 48, height: a.sy(0) - a.sy(rev), rx: 4, style: 'fill:var(--sage);opacity:' + (on ? .35 : .15)});
+      mk(prof, 'text', {x: cx - 28, y: a.sy(rev) - 6, 'text-anchor': 'middle'}, usd(rev));
+      mk(prof, 'rect', {x: cx + 4, y: a.sy(pr), width: 48, height: a.sy(0) - a.sy(pr), rx: 4, style: 'fill:var(--sage);opacity:' + (on ? 1 : .45)});
+      mk(prof, 'text', {x: cx + 28, y: a.sy(pr) - 6, 'text-anchor': 'middle', class: 'hi'}, usd(pr));
+      mk(prof, 'text', {x: cx, y: H - 16, 'text-anchor': 'middle', class: on ? 'hi' : ''}, usd(p) + ' \u00b7 ' + Q[i] + ' buyers');
     });
-    return {vals: vals, best: best};
   };
 
-  const cost = $('cost'), price = $('price'), startup = $('startup'), equity = $('equity'), invest = $('invest');
+  const equity = $('equity'), invest = $('invest');
+  let sel = 2;
   const render = () => {
-    const c = +cost.value, p = +price.value;
-    const s = Math.max(0, +startup.value || 0);
-    const e = Math.min(100, Math.max(1, +equity.value || 10));
-    $('costOut').textContent = usd(c);
-    const r = drawProfit(c);
-    $('profitNote').textContent = 'At ' + usd(c) + ' per bundle, profit from the 39 respondents is ' + money(r.vals[0]) + ' at $19.99, ' + money(r.vals[1]) + ' at $23.99 and ' + money(r.vals[2]) + ' at $29.99. Best tested price: ' + usd(P[r.best]) + '.';
-    const m = p - c;
-    if (m > 0) {
-      $('beOut').textContent = Math.ceil(s / m).toLocaleString('en-US') + ' bundles';
-      $('beNote').textContent = 'Each bundle leaves ' + usd(m) + ' after cost. ' + usd(s, 0) + ' of startup costs ÷ ' + usd(m) + '.';
-    } else {
-      $('beOut').textContent = 'No break-even';
-      $('beNote').textContent = 'At this price each bundle loses money, so more sales never cover startup costs.';
-    }
-    const inv = Math.max(0, +invest.value || 0);
+    const p = P[sel], q = Q[sel], m = p - C;
+    drawProfit(sel);
+    $('revOut').textContent = usd(p * q);
+    $('revNote').textContent = q + ' of 39 buy at ' + usd(p);
+    $('profOut').textContent = usd(m * q);
+    $('profNote').textContent = 'Revenue minus ' + q + ' \u00d7 $18 to make them';
+    $('beOut').textContent = Math.ceil(FIXED / m).toLocaleString('en-US') + ' bundles';
+    $('beNote').textContent = '$48,000 \u00f7 ' + usd(m) + ' kept per bundle';
+    document.querySelectorAll('.chip[data-p]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === p)));
+    const e = Math.min(100, Math.max(1, +equity.value || 10)), inv = Math.max(0, +invest.value || 0);
     $('pInv').textContent = usd(inv, 0);
     $('pVal').textContent = usd(inv / (e / 100), 0);
-    document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.c === c)));
   };
-  [cost, price, startup, equity, invest].forEach(el => el.addEventListener('input', render));
-  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { cost.value = b.dataset.c; render(); }));
+  [equity, invest].forEach(el => el.addEventListener('input', render));
+  document.querySelectorAll('.chip[data-p]').forEach(b => b.addEventListener('click', () => { sel = P.indexOf(+b.dataset.p); render(); }));
   render();
 })();
 </script>
