@@ -216,6 +216,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:860px){.refl{grid-template-columns:1fr}}
 .rcard{border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:12px;align-content:start;background:var(--ink-2)}
 .rcard p{color:var(--muted)}
+.qgroup{display:grid;gap:14px;margin-bottom:32px}
+.qgroup h3{font-size:1.5rem}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.qgrid>*{min-width:0}
+@media (max-width:900px){.qgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.qgrid{grid-template-columns:1fr}}
+.qc{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start}
+.qc .q{color:var(--muted);font-size:.9rem}
+.qc .n{font-family:var(--f-display);font-size:2.2rem;line-height:1;color:var(--paper)}
+.qc p{color:var(--muted);font-size:.85rem}
 .rcard p b{color:var(--paper);font-weight:500}
 .rcard.good{border-color:color-mix(in srgb,var(--sage) 45%,var(--line))}
 .rcard.warn{border-color:color-mix(in srgb,var(--glow) 45%,var(--line))}
@@ -639,49 +649,53 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
   <div class="wrap">
     <div class="sec-head">
       <span class='eyebrow'>The survey · n = 39</span>
-      <h2>Every question and its result.</h2>
-      <p class='lede'>The survey described the product as a phone-blocking pad plus a smart bottle that tracks hydration, then asked about prices, related goods, income and gifting. Question wording is paraphrased.</p>
+      <h2>What we asked and what we found.</h2>
+      <p class='lede'>We described Oasis, then asked about price, related goods, income and the product itself. Questions are shortened here.</p>
     </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Question (paraphrased)</th><th>What it tests</th><th>Result, n = 39</th></tr></thead>
-        <tbody>
-          <tr><td>On average, how many hours a day of deep study do you do?</td><td>Who studies long enough to need it</td><td class='fill'>Under 2 hrs 16 · 2 to 4 hrs 16 · 4 to 6 hrs 5 · 8+ hrs 2</td></tr>
-          <tr><td>How often does your phone distract you while studying? (31 answered)</td><td>Need for the Focus Pad</td><td class='fill'>Sometimes 15 (48.4%) · Often 9 (29.0%) · Always 7 (22.6%)</td></tr>
-          <tr><td>Would you recommend the product to someone you know?</td><td>Word of mouth</td><td class='fill'>Yes 30 (76.9%) · No 9 (23.1%)</td></tr>
-          <tr><td>Rate the product from 1 to 5 stars</td><td>Satisfaction</td><td class='fill'>Average 3.56 · 4 or 5 stars: 24 (61.5%) · 5 stars 10 · 4 stars 14 · 3 stars 9 · 1 star 6</td></tr>
-          <tr><td>What is the most you would pay?</td><td>Willingness to pay</td><td class='fill'>$0 8 (20.5%) · $10 17 (43.6%) · $25 10 (25.6%) · $40 3 (7.7%) · $40+ 1 (2.6%)</td></tr>
-          <tr><td>Would you buy at a retail price of $29.99?</td><td>Quantity demanded</td><td class='fill'>Yes 14 (35.9%) · No 25 (64.1%)</td></tr>
-          <tr><td>Would you buy at a retail price of $19.99?</td><td>Quantity demanded</td><td class='fill'>Yes 28 (71.8%) · No 11 (28.2%)</td></tr>
-          <tr><td>Would you still buy if the price rose 20%, from $19.99 to $23.99?</td><td>Quantity demanded</td><td class='fill'>Yes 21 (53.8%) · No 18 (46.2%)</td></tr>
-          <tr><td>If a rival focus app like Forest or Freedom raised its subscription from $5 to $10, how much more likely are you to buy ours?</td><td>Cross-price elasticity</td><td class='fill'>Much more 7 · Slightly more 13 · No change 9 · Less likely 10</td></tr>
-          <tr><td>If your disposable income rose 10%, how much more likely are you to buy?</td><td>Income elasticity</td><td class='fill'>Much more 10 · Slightly more 14 · No change 11 · Less likely 4</td></tr>
-          <tr><td>Would you still buy if the app cost $3 a month after the first year?</td><td>Complementary good</td><td class='fill'>No 27 (69.2%) · Yes 12 (30.8%)</td></tr>
-          <tr><td>Would you buy it as a gift for someone?</td><td>Gift demand</td><td class='fill'>Yes 24 (61.5%) · No 15 (38.5%)</td></tr>
-          <tr><td>Where do you mainly study?</td><td>Who answered</td><td class='fill'>At home 37 (94.9%) · On-campus library 2 (5.1%)</td></tr>
-        </tbody>
-      </table>
+    <div class='qgroup'>
+      <h3>Price and demand</h3>
+      <div class='qgrid'>
+        <div class='qc'><span class='q'>Buy at $19.99?</span><span class='n'>71.8%</span><p>28 of 39 said yes</p></div>
+        <div class='qc'><span class='q'>Buy at $23.99?</span><span class='n'>53.8%</span><p>21 of 39 said yes</p></div>
+        <div class='qc'><span class='q'>Buy at $29.99?</span><span class='n'>35.9%</span><p>14 of 39 said yes</p></div>
+        <div class='qc'><span class='q'>Most you would pay</span><span class='n'>$10</span><p>Most common answer, 17 of 39. $0: 8 · $25: 10 · $40+: 4</p></div>
+      </div>
+    </div>
+    <div class='qgroup'>
+      <h3>Related goods and income</h3>
+      <div class='qgrid'>
+        <div class='qc'><span class='q'>A rival focus app doubles its price</span><span class='n'>51.3%</span><p>20 of 39 more likely to buy. 10 less likely</p></div>
+        <div class='qc'><span class='q'>Your income rises 10%</span><span class='n'>61.5%</span><p>24 of 39 more likely to buy. 4 less likely</p></div>
+        <div class='qc'><span class='q'>The app costs $3 a month</span><span class='n'>69.2%</span><p>27 of 39 would not buy</p></div>
+        <div class='qc'><span class='q'>Buy it as a gift?</span><span class='n'>61.5%</span><p>24 of 39 said yes</p></div>
+      </div>
+    </div>
+    <div class='qgroup'>
+      <h3>The product</h3>
+      <div class='qgrid'>
+        <div class='qc'><span class='q'>Star rating</span><span class='n'>3.56 / 5</span><p>24 of 39 gave 4 or 5 stars</p></div>
+        <div class='qc'><span class='q'>Would recommend it</span><span class='n'>76.9%</span><p>30 of 39 said yes</p></div>
+        <div class='qc'><span class='q'>Phone distracts you often or always</span><span class='n'>51.6%</span><p>16 of 31 who answered</p></div>
+        <div class='qc'><span class='q'>Study under 4 hours a day</span><span class='n'>82.1%</span><p>32 of 39</p></div>
+      </div>
     </div>
     <div class='sub' id='method'>
-      <span class='eyebrow'>Method and cleaning</span>
+      <span class='eyebrow'>Method</span>
       <h3>How we collected and cleaned the answers</h3>
       <ul class='facts'>
-        <li><b>Who answered.</b> Reviews from students at one school, through a Google Form. 43 people responded.</li>
-        <li><b>What we removed.</b> Four responses, before any calculation: one left four questions blank, two each left one question blank, and one typed words where a 1 to 5 star rating belonged. A blank or invalid answer removes the whole response. 39 remain, more than double the 15 to 20 the project asks for.</li>
-        <li><b>Phone question.</b> We added the phone-distraction question after the first responses came in, so 31 of the 39 answered it. It is reported on its own and used in no calculation.</li>
-        <li><b>Question order.</b> The form asked the price questions in this order: $29.99, then $19.99, then $23.99.</li>
-        <li><b>Limits.</b> A convenience sample, and 37 of 39 mainly study at home, so the results describe this group. With 39 answers, the 71.8% who said yes at $19.99 carries a margin of error of about 14 percentage points.</li>
+        <li><b>Who.</b> 43 students at one school answered a Google Form. 37 of the 39 we kept mainly study at home.</li>
+        <li><b>Cleaning.</b> We removed 4 responses with a blank or invalid answer, leaving 39. That is more than double the 15 to 20 the project asks for.</li>
+        <li><b>Limits.</b> A small convenience sample: the 71.8% at $19.99 has a margin of error of about 14 points. The phone question was added late, so only 31 answered it. Prices were asked in the order $29.99, $19.99, $23.99.</li>
       </ul>
     </div>
 
     <div class='sub' id='words'>
       <span class='eyebrow'>In their words</span>
-      <h3>What respondents wrote</h3>
       <div class='quotes'>
-        <div class='qt'><q>Good idea</q><small>Respondent comment</small></div>
-        <div class='qt'><q>great product!</q><small>Respondent comment</small></div>
+        <div class='qt'><q>Good idea</q></div>
+        <div class='qt'><q>great product!</q></div>
         <div class='qt'><q>No subscription!</q><small>Matches the 27 of 39 who said no to $3 a month.</small></div>
-        <div class='qt'><p>One respondent felt the market is already crowded with free alternatives.</p><small>Paraphrased. That response is not in the counts because its rating was typed as text.</small></div>
+        <div class='qt'><p>One respondent felt the market is already crowded with free alternatives.</p><small>Paraphrased.</small></div>
       </div>
     </div>
   </div>
