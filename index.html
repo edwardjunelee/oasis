@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Oasis</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,10 +167,81 @@ td.fill{font-family:var(--f-mono);color:var(--glow);font-size:.82rem}
 
 footer{border-top:1px solid var(--line)}
 footer .desk{height:22px}
+/* data, survey, reflection */
+.sub{display:grid;gap:16px;margin-top:72px}
+.sub>h3{font-size:clamp(1.8rem,3.6vw,2.4rem)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start}
+.kpi .t{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+.kpi .n{font-family:var(--f-display);font-size:2.1rem;line-height:1}
+.kpi p{color:var(--muted);font-size:.88rem}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.facts{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:10px;max-width:76ch}
+.facts b{color:var(--paper);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.two>*{min-width:0}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trio>*{min-width:0}
+@media (max-width:900px){.trio{grid-template-columns:1fr}}
+.fig{background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px;margin:0;align-content:start}
+.fig svg{width:100%;height:auto;display:block}
+.fig svg text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.fig svg text.hi{fill:var(--paper)}
+.fig figcaption{color:var(--muted);font-size:.88rem}
+.fig .eyebrow{color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.84rem;color:var(--muted)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.calc{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;font-family:var(--f-mono);font-size:.8rem;line-height:1.65}
+.calc .h{color:var(--sage);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.calc .eq{color:var(--paper);overflow-wrap:anywhere}
+.calc .res{color:var(--glow)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.money-grid input[type=number],.money-grid select,.pitch input{background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:1rem;width:100%}
+.money-grid input[type=range]{accent-color:var(--sage);width:100%}
+.pitch input{width:72px;padding:4px 8px;display:inline-block}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-mono);font-size:.74rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--paper);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--sage);color:var(--sage)}
+.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.quotes>*{min-width:0}
+@media (max-width:900px){.quotes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.quotes{grid-template-columns:1fr}}
+.qt{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start;background:var(--ink-2)}
+.qt q{font-family:var(--f-display);font-style:italic;font-size:1.35rem;line-height:1.2}
+.qt p{color:var(--paper);font-size:.95rem}
+.qt small{color:var(--muted);font-size:.8rem}
+.refl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.refl>*{min-width:0}
+@media (max-width:860px){.refl{grid-template-columns:1fr}}
+.rcard{border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:12px;align-content:start;background:var(--ink-2)}
+.rcard p{color:var(--muted)}
+.rcard.good{border-color:color-mix(in srgb,var(--sage) 45%,var(--line))}
+.rcard.warn{border-color:color-mix(in srgb,var(--glow) 45%,var(--line))}
+sup.fn{font-size:.7em;line-height:0}
+sup.fn a{font-family:var(--f-mono);text-decoration:none}
+.next{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:8px}
+.src{margin:0;padding-left:26px;display:grid;gap:14px;color:var(--muted);font-size:.92rem;max-width:92ch}
+.src li::marker{font-family:var(--f-mono);color:var(--sage)}
+.src a{word-break:break-word}
+.ivs{display:grid;gap:20px}
+.iv{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--ink-2);display:grid;gap:16px;align-content:start}
+.iv.lead{border-color:color-mix(in srgb,var(--glow) 45%,var(--line))}
+.iv-head{display:flex;gap:16px;align-items:center}
+.iv-head .avatar{width:60px;font-size:1.7rem;border-radius:12px;flex:none}
+.iv-head h3{font-size:1.5rem}
+.iv dl{margin:0;display:grid;gap:14px}
+.iv dt{color:var(--sage);font-weight:500}
+.iv dd{margin:2px 0 0;color:var(--paper);max-width:78ch}
+.iv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.iv-grid>*{min-width:0}
+@media (max-width:1000px){.iv-grid{grid-template-columns:1fr}}
+.lead-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}
+@media (max-width:860px){.lead-cols{grid-template-columns:1fr}}
+.fin table{min-width:0}
+.fin tr.tot td{color:var(--paper);font-weight:600;border-top:1px solid var(--sage)}
 footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
 </style>
-</head>
-<body>
 
 <nav class="top" aria-label="Main">
   <div class="wrap">
@@ -185,9 +251,12 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
       <li><a href="#pad">Focus Pad</a></li>
       <li><a href="#app">App</a></li>
       <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#proof">The Proof</a></li>
+      <li><a href='#data'>The Data</a></li>
       <li><a href="#survey">Survey</a></li>
-      <li><a href="#team">Team</a></li>
+      <li><a href='#reflection'>Reflection</a></li>
+      <li><a href='#financials'>Financials</a></li>
+      <li><a href='#team'>Interviews</a></li>
+      <li><a href='#sources'>Sources</a></li>
     </ul>
   </div>
 </nav>
@@ -205,28 +274,53 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     </div>
     <div class="stage">
       <svg id="bottle" viewBox="0 0 200 420" role="img" aria-labelledby="bt-title">
-        <title id="bt-title">Oasis bottle showing its water level on the front display</title>
+        <title id='bt-title'>Oasis insulated steel bottle with a carry-loop cap and a water level display on the front</title>
         <defs>
-          <clipPath id="bodyClip"><path d="M40 92 Q40 74 58 70 L142 70 Q160 74 160 92 L160 392 Q160 408 144 408 L56 408 Q40 408 40 392 Z"/></clipPath>
-          <linearGradient id="shine" x1="0" x2="1">
-            <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
-            <stop offset=".25" stop-color="#fff" stop-opacity="0"/>
-            <stop offset=".8" stop-color="#000" stop-opacity="0"/>
-            <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+          <clipPath id='bodyClip'><path d='M48 98 C48 86 58 80 70 80 L130 80 C142 80 152 86 152 98 L154 388 C154 401 145 408 132 408 L68 408 C55 408 46 401 46 388 Z'/></clipPath>
+          <linearGradient id='shine' x1='0' x2='1'>
+            <stop offset='0' stop-color='#000' stop-opacity='.4'/>
+            <stop offset='.09' stop-color='#fff' stop-opacity='.08'/>
+            <stop offset='.17' stop-color='#fff' stop-opacity='.3'/>
+            <stop offset='.25' stop-color='#fff' stop-opacity='.04'/>
+            <stop offset='.6' stop-color='#000' stop-opacity='0'/>
+            <stop offset='.86' stop-color='#000' stop-opacity='.25'/>
+            <stop offset='1' stop-color='#000' stop-opacity='.55'/>
           </linearGradient>
+          <linearGradient id='capG' x1='0' x2='1'>
+            <stop offset='0' stop-color='#0c0d0c'/><stop offset='.2' stop-color='#3b3f3b'/><stop offset='.38' stop-color='#262926'/><stop offset='.75' stop-color='#141614'/><stop offset='1' stop-color='#080908'/>
+          </linearGradient>
+          <linearGradient id='steelG' x1='0' x2='1'>
+            <stop offset='0' stop-color='#5d625d'/><stop offset='.18' stop-color='#e3e6e0'/><stop offset='.4' stop-color='#9aa097'/><stop offset='.72' stop-color='#4d524c'/><stop offset='1' stop-color='#262926'/>
+          </linearGradient>
+          <linearGradient id='topG' x1='0' y1='0' x2='0' y2='1'>
+            <stop offset='0' stop-color='#fff' stop-opacity='.2'/><stop offset='1' stop-color='#fff' stop-opacity='0'/>
+          </linearGradient>
+          <radialGradient id='floorShadow'><stop offset='0' stop-color='#000' stop-opacity='.75'/><stop offset='1' stop-color='#000' stop-opacity='0'/></radialGradient>
         </defs>
-        <!-- cap -->
-        <rect x="62" y="14" width="76" height="58" rx="12" fill="#1b1d1b"/>
-        <rect x="62" y="14" width="76" height="58" rx="12" fill="url(#shine)"/>
-        <rect x="86" y="4" width="28" height="16" rx="6" fill="#1b1d1b"/>
-        <!-- body -->
-        <g clip-path="url(#bodyClip)">
-          <rect id="bodyFill" x="40" y="70" width="120" height="340" fill="#1f2a22"/>
-          <rect id="water" x="40" y="200" width="120" height="210" fill="#a8d5a2" opacity=".14"/>
-          <rect x="40" y="70" width="120" height="340" fill="url(#shine)"/>
+        <ellipse cx='100' cy='410' rx='72' ry='8' fill='url(#floorShadow)'/>
+        <!-- carry loop -->
+        <path d='M80 34 C80 4 120 4 120 34' fill='none' stroke='#141614' stroke-width='10' stroke-linecap='round'/>
+        <path d='M83 30 C84 11 116 11 117 30' fill='none' stroke='#fff' stroke-opacity='.14' stroke-width='2'/>
+        <!-- cap with grip ridges -->
+        <rect x='62' y='26' width='76' height='44' rx='9' fill='url(#capG)'/>
+        <g stroke='#000' stroke-opacity='.4' stroke-width='1.5'>
+          <line x1='69' y1='34' x2='69' y2='64'/><line x1='76' y1='34' x2='76' y2='64'/><line x1='83' y1='34' x2='83' y2='64'/><line x1='90' y1='34' x2='90' y2='64'/><line x1='97' y1='34' x2='97' y2='64'/><line x1='104' y1='34' x2='104' y2='64'/><line x1='111' y1='34' x2='111' y2='64'/><line x1='118' y1='34' x2='118' y2='64'/><line x1='125' y1='34' x2='125' y2='64'/><line x1='132' y1='34' x2='132' y2='64'/>
         </g>
+        <rect x='62' y='26' width='76' height='12' rx='9' fill='url(#topG)'/>
+        <!-- stainless band -->
+        <rect x='58' y='68' width='84' height='14' rx='4' fill='url(#steelG)'/>
+        <!-- body -->
+        <g clip-path='url(#bodyClip)'>
+          <rect id='bodyFill' x='40' y='70' width='120' height='340' fill='#1c1d1c'/>
+          <rect id='water' x='40' y='200' width='120' height='210' fill='#a8d5a2' opacity='.07'/>
+          <rect x='40' y='70' width='120' height='340' fill='url(#shine)'/>
+          <rect x='40' y='80' width='120' height='34' fill='url(#topG)'/>
+          <rect x='40' y='394' width='120' height='16' fill='#000' opacity='.28'/>
+        </g>
+        <text x='100' y='322' text-anchor='middle' fill='#e9ebe4' fill-opacity='.55' font-family='Instrument Serif, Georgia, serif' font-size='21' letter-spacing='2'>Oasis</text>
         <!-- display -->
-        <rect x="74" y="168" width="52" height="86" rx="10" fill="#070807" stroke="#2c302c"/>
+        <rect x='74' y='168' width='52' height='86' rx='10' fill='#070807' stroke='#2c302c'/>
+        <path d='M80 172 L120 172 L84 230 Z' fill='#fff' fill-opacity='.04'/>
         <rect x="84" y="184" width="6" height="56" rx="3" fill="#232723"/>
         <rect id="lvlBar" x="84" y="208" width="6" height="32" rx="3" fill="#a8d5a2"/>
         <text id="lvlText" x="111" y="216" text-anchor="middle" fill="#e9ebe4" font-family="JetBrains Mono, monospace" font-size="14">62</text>
@@ -234,14 +328,14 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
         <circle cx="100" cy="246" r="1.6" fill="#b48cff"/>
       </svg>
       <div class="swatches" role="group" aria-label="Bottle colour">
-        <button class="sw" style="--c:#1f2a22" data-name="Study Black" aria-pressed="true" aria-label="Study Black"></button>
+        <button class="sw" style="--c:#1c1d1c" data-name="Matte Black" aria-pressed="true" aria-label="Matte Black"></button>
         <button class="sw" style="--c:#7f9c78" data-name="Sage" aria-pressed="false" aria-label="Sage"></button>
         <button class="sw" style="--c:#6f4d34" data-name="Walnut" aria-pressed="false" aria-label="Walnut"></button>
         <button class="sw" style="--c:#8a76b8" data-name="Dusk Lavender" aria-pressed="false" aria-label="Dusk Lavender"></button>
         <button class="sw" style="--c:#c9cec4" data-name="Chalk" aria-pressed="false" aria-label="Chalk"></button>
         <button class="sw" style="--c:#3c5a6e" data-name="Lake Blue" aria-pressed="false" aria-label="Lake Blue"></button>
       </div>
-      <span class="sw-name" id="swName">Study Black</span>
+      <span class="sw-name" id="swName">Matte Black</span>
       <label class="level-ctl" for="lvl">Water level <input id="lvl" type="range" min="0" max="100" value="62"></label>
     </div>
   </div>
@@ -261,7 +355,7 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
       <li><b>Motion wake</b><span>Turns on when the bottle moves<small>Stays dark while it sits still, which saves battery.</small></span></li>
       <li><b>Insulation</b><span>High-performance insulated walls<small>Keeps cold drinks cold and hot drinks hot through a long session.</small></span></li>
       <li><b>Build</b><span>Durable, lightweight material<small>Light enough for a backpack and tough enough to survive one.</small></span></li>
-      <li><b>Colours</b><span>Six finishes<small>Study Black, Sage, Walnut, Dusk Lavender, Chalk, Lake Blue.</small></span></li>
+      <li><b>Colours</b><span>Six finishes<small>Matte Black, Sage, Walnut, Dusk Lavender, Chalk, Lake Blue.</small></span></li>
     </ul>
   </div>
 </section>
@@ -269,26 +363,51 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
 <section id="pad">
   <div class="wrap split">
     <figure class="pad-art" style="margin:0">
-      <svg viewBox="0 0 520 300" role="img" aria-labelledby="pad-t">
-        <title id="pad-t">The Focus Pad unfolded, with a phone resting on the lock zone and the bottle in its charging dock</title>
-        <rect x="10" y="60" width="500" height="200" rx="22" fill="#1a1c1a" stroke="#2c302c"/>
-        <line x1="260" y1="66" x2="260" y2="254" stroke="#2c302c" stroke-dasharray="4 6"/>
-        <!-- mouse area -->
-        <text x="40" y="96" fill="#9aa197" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">MOUSEPAD SIDE</text>
-        <ellipse cx="140" cy="175" rx="24" ry="36" fill="#262a26"/>
-        <line x1="140" y1="142" x2="140" y2="162" stroke="#0b0c0b" stroke-width="2"/>
-        <!-- phone lock zone -->
-        <text x="290" y="96" fill="#9aa197" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">FOCUS ZONE</text>
-        <rect x="300" y="116" width="62" height="118" rx="12" fill="#0b0c0b" stroke="#b48cff" stroke-opacity=".7"/>
-        <rect x="300" y="116" width="62" height="118" rx="12" fill="none" stroke="#b48cff" stroke-opacity=".25" stroke-width="8"/>
-        <text x="331" y="180" text-anchor="middle" fill="#b48cff" font-family="JetBrains Mono, monospace" font-size="10">LOCKED</text>
-        <!-- bottle dock -->
-        <circle cx="440" cy="175" r="40" fill="#0b0c0b" stroke="#a8d5a2" stroke-opacity=".7"/>
-        <circle cx="440" cy="175" r="28" fill="#1f2a22"/>
-        <path d="M436 160 L430 178 L440 178 L436 192 L450 170 L440 170 L446 160 Z" fill="#a8d5a2"/>
-        <text x="440" y="240" text-anchor="middle" fill="#9aa197" font-family="JetBrains Mono, monospace" font-size="10">MAGNETIC DOCK</text>
+      <svg viewBox='0 160 640 260' role='img' aria-labelledby='pad-t'>
+        <title id='pad-t'>Top-down view of the unfolded Focus Pad on a wooden desk, with a mouse on the left half, a locked phone on the Focus Zone, and the Oasis bottle charging in its dock</title>
+        <defs>
+          <linearGradient id='woodG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#77543a'/><stop offset='.5' stop-color='#5a3e2b'/><stop offset='1' stop-color='#3f2b1e'/></linearGradient>
+          <pattern id='grain' width='640' height='17' patternUnits='userSpaceOnUse'><path d='M0 9 C160 4 320 14 480 8 S600 10 640 9' fill='none' stroke='#2a1c12' stroke-opacity='.35'/></pattern>
+          <pattern id='keys' x='186' y='30' width='19' height='16' patternUnits='userSpaceOnUse'><rect x='2' y='2' width='15' height='12' rx='2.5' fill='#2f332f'/></pattern>
+          <filter id='drop' x='-10%' y='-10%' width='120%' height='135%'><feDropShadow dx='0' dy='6' stdDeviation='6' flood-color='#000' flood-opacity='.55'/></filter>
+          <radialGradient id='phoneGlow'><stop offset='0' stop-color='#b48cff' stop-opacity='.35'/><stop offset='1' stop-color='#b48cff' stop-opacity='0'/></radialGradient>
+        </defs>
+        <!-- desk -->
+        <rect width='640' height='420' fill='url(#woodG)'/>
+        <rect width='640' height='420' fill='url(#grain)'/>
+        <!-- focus pad -->
+        <g filter='url(#drop)'><rect x='40' y='184' width='560' height='216' rx='24' fill='#1a1c1a'/></g>
+        <rect x='40' y='184' width='560' height='216' rx='24' fill='none' stroke='#3a3e3a'/>
+        <line x1='320' y1='194' x2='320' y2='390' stroke='#4f544f' stroke-dasharray='5 7'/>
+        <text x='328' y='388' fill='#9aa197' font-family='JetBrains Mono, monospace' font-size='9' letter-spacing='1.5'>FOLD</text>
+        <!-- mouse surface -->
+        <rect x='56' y='200' width='250' height='186' rx='14' fill='#232623'/>
+        <text x='72' y='224' fill='#9aa197' font-family='JetBrains Mono, monospace' font-size='11' letter-spacing='1.5'>MOUSE SURFACE</text>
+        <g filter='url(#drop)'><path d='M172 256 C172 242 182 234 196 234 C210 234 220 242 220 256 L220 306 C220 324 210 336 196 336 C182 336 172 324 172 306 Z' fill='#30342f'/></g>
+        <line x1='196' y1='234' x2='196' y2='270' stroke='#121412' stroke-width='1.5'/>
+        <rect x='193' y='246' width='6' height='14' rx='3' fill='#5a5f5a'/>
+        <!-- focus zone and phone -->
+        <text x='346' y='206' fill='#b48cff' font-family='JetBrains Mono, monospace' font-size='11' letter-spacing='1.5'>FOCUS ZONE</text>
+        <ellipse cx='394' cy='298' rx='86' ry='96' fill='url(#phoneGlow)'/>
+        <rect x='340' y='214' width='108' height='170' rx='16' fill='none' stroke='#b48cff' stroke-opacity='.6' stroke-dasharray='3 5'/>
+        <g filter='url(#drop)'><rect x='356' y='224' width='76' height='150' rx='14' fill='#0b0c0b' stroke='#3a3e3a'/></g>
+        <rect x='362' y='234' width='64' height='130' rx='9' fill='#141018'/>
+        <text x='394' y='262' text-anchor='middle' fill='#e9ebe4' font-family='JetBrains Mono, monospace' font-size='15'>38:12</text>
+        <text x='394' y='275' text-anchor='middle' fill='#9aa197' font-family='JetBrains Mono, monospace' font-size='8'>FOCUS LEFT</text>
+        <path d='M388 300 V294 C388 285 400 285 400 294 V300' fill='none' stroke='#b48cff' stroke-width='3'/>
+        <rect x='384' y='299' width='20' height='16' rx='3' fill='#b48cff'/>
+        <text x='394' y='334' text-anchor='middle' fill='#b48cff' font-family='JetBrains Mono, monospace' font-size='9'>APPS LOCKED</text>
+        <!-- charging dock with bottle seen from above -->
+        <circle cx='530' cy='290' r='54' fill='#0b0c0b' stroke='#a8d5a2' stroke-opacity='.75' stroke-width='2'/>
+        <circle cx='530' cy='290' r='47' fill='none' stroke='#a8d5a2' stroke-opacity='.2' stroke-width='6'/>
+        <g filter='url(#drop)'><circle cx='530' cy='290' r='38' fill='#1f2a22'/></g>
+        <circle cx='530' cy='290' r='38' fill='none' stroke='#9aa097' stroke-opacity='.5' stroke-width='2'/>
+        <circle cx='530' cy='290' r='26' fill='#1b1d1b'/>
+        <rect x='518' y='264' width='24' height='52' rx='12' fill='none' stroke='#2e322e' stroke-width='6'/>
+        <circle cx='520' cy='280' r='9' fill='#fff' fill-opacity='.06'/>
+        <text x='530' y='370' text-anchor='middle' fill='#9aa197' font-family='JetBrains Mono, monospace' font-size='9' letter-spacing='1'>CHARGING DOCK</text>
       </svg>
-      <figcaption>Unfolded on a desk. Folds in half along the dashed line to fit in a bag.</figcaption>
+      <figcaption>Seen from above on a desk: mouse on the left half, phone locked on the Focus Zone, bottle charging in the magnetic dock. It folds along the dashed line to fit in a bag.</figcaption>
     </figure>
     <div class="sec-head" style="margin:0">
       <span class="eyebrow">The Focus Pad</span>
@@ -307,7 +426,7 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
 <section id="app">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">The Oasis app · subscription</span>
+      <span class='eyebrow'>The Oasis app · free</span>
       <h2>See your day in water.</h2>
       <p class="lede">The app graphs how much you drink through the day and points out patterns, like long gaps or drinking most of your water late at night. It is also where you choose which apps the Focus Pad blocks.</p>
     </div>
@@ -335,114 +454,211 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Pricing</span>
-      <h2>Prices coming soon.</h2>
-      <p class="lede">We're setting final prices from our survey results. See The Proof for what students said they'd pay.</p>
+      <h2>$29.99 at launch. The app is free.</h2>
+      <p class='lede'>We priced from what 39 classmates told us and from what one bundle costs to make. $19.99 brings in the most revenue of the three prices we tested, but at about $18 per bundle it barely covers cost. $29.99 earns the most profit. 27 of 39 said no to a $3 a month subscription, so the app stays free.</p>
     </div>
-    <div class="plans">
-      <div class="plan">
-        <span class="eyebrow">Hardware</span><h3>Oasis Bottle</h3>
-        <div class="price">$—<small>TBD</small></div>
-        <ul><li>Level-tracking bottle</li><li>Choice of six colours</li><li>Motion-wake display</li></ul>
+    <div class='plans'>
+      <div class='plan feature'>
+        <span class='eyebrow'>Launch bundle</span><h3>FocusPad &amp; Oasis Bottle</h3>
+        <div class='price'>$29.99<small>Profit-maximizing</small></div>
+        <ul><li>Level-tracking insulated bottle in six colours</li><li>Foldable Focus Pad with magnetic charging dock</li><li>Phone app blocking while your phone is on the pad</li></ul>
       </div>
-      <div class="plan feature">
-        <span class="eyebrow">Bundle</span><h3>Bottle + Focus Pad</h3>
-        <div class="price">$—<small>TBD</small></div>
-        <ul><li>Everything in Oasis Bottle</li><li>Foldable Focus Pad with charging dock</li><li>Phone app blocking</li></ul>
-      </div>
-      <div class="plan">
-        <span class="eyebrow">Subscription</span><h3>Oasis App</h3>
-        <div class="price">$—<small>TBD / month</small></div>
+      <div class='plan'>
+        <span class='eyebrow'>Companion app</span><h3>Oasis App</h3>
+        <div class='price'>$0<small>Free</small></div>
         <ul><li>Daily hydration graph</li><li>Habit advice</li><li>Custom Focus Pad block list</li></ul>
+      </div>
+      <div class='plan'>
+        <span class='eyebrow'>All three prices we tested</span><h3>Revenue vs. profit</h3>
+        <div class='price'>28 · 21 · 14<small>buyers of 39</small></div>
+        <ul><li>$19.99: $559.72 revenue, $55.72 after cost</li><li>$23.99: $503.79 revenue, $125.79 after cost</li><li>$29.99: $419.86 revenue, $167.86 after cost</li><li>From the 39 respondents, at $18 per bundle</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="proof">
+<section id='data'>
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">The proof</span>
-      <h2>Why Oasis works, backed by our survey.</h2>
-      <p class="lede">We surveyed <span class="slot">[n]</span> students before building anything. Here's what they told us and how it shapes the product, the price and the plan.</p>
+      <span class='eyebrow'>The data · n = 39</span>
+      <h2>What 39 students told us.</h2>
+      <p class='lede'>We surveyed classmates before building anything. Every figure here comes from that survey and every calculation is shown. How we collected and cleaned the answers is under The survey. Numbers in brackets point to the sources at the bottom.</p>
     </div>
 
-    <div class="proof">
-      <article class="claim">
-        <div class="stat"><span class="num slot">[—]%</span><span class="lbl">of students say they don't drink enough water during the school day</span></div>
-        <div class="why">
-          <span class="eyebrow">The problem is real</span>
-          <h3>Students know they're under-hydrated</h3>
-          <p>Most students don't need convincing that they should drink more. They need a way to see it. Oasis tracks every sip automatically, so there's nothing to remember or log.</p>
-        </div>
-      </article>
-
-      <article class="claim">
-        <div class="stat"><span class="num slot">[—]%</span><span class="lbl">say their phone distracts them while studying at least once per session</span></div>
-        <div class="why">
-          <span class="eyebrow">The second problem</span>
-          <h3>Phones break focus</h3>
-          <p>The Focus Pad turns "put your phone away" into something physical: set it down and your chosen apps lock. Pairing it with the bottle means one purchase solves both problems at the desk.</p>
-        </div>
-      </article>
-
-      <article class="claim">
-        <div class="stat"><span class="num slot">$[—]</span><span class="lbl">average amount students said they'd pay for the bottle</span></div>
-        <div class="why">
-          <span class="eyebrow">Students will pay</span>
-          <h3>Our price leaves buyers feeling they got a deal</h3>
-          <p>We plan to price below what students said they'd pay, so most buyers get more value than they spend. That gap is what turns first buyers into people who recommend us.</p>
-        </div>
-      </article>
-
-      <article class="claim">
-        <div class="stat"><span class="num slot">[—]%</span><span class="lbl">would still buy if the price went up by $10</span></div>
-        <div class="why">
-          <span class="eyebrow">Pricing power</span>
-          <h3>Smart features make Oasis hard to replace</h3>
-          <p>A plain bottle loses buyers the moment a cheaper one shows up. Because Oasis does things other bottles don't, a small price change doesn't scare off most of our customers.</p>
-        </div>
-      </article>
-
-      <article class="claim">
-        <div class="stat"><span class="num slot">[—]%</span><span class="lbl">would pick Oasis over a regular insulated bottle at a similar price</span></div>
-        <div class="why">
-          <span class="eyebrow">Beating the competition</span>
-          <h3>We win on features, not just looks</h3>
-          <p>Insulated bottles are everywhere, and free tools like Screen Time can limit phone use. No one else puts tracking, a charging dock and phone blocking in one system, and that's what we compete on.</p>
-        </div>
-      </article>
-
-      <article class="claim">
-        <div class="stat"><span class="num slot">[—]%</span><span class="lbl">would pay for the app subscription · average $[—]/month</span></div>
-        <div class="why">
-          <span class="eyebrow">Recurring revenue</span>
-          <h3>The app keeps paying after the sale</h3>
-          <p>The bottle and pad earn money once. The subscription earns every month and costs almost nothing extra per user, so each subscriber adds nearly pure profit once the app is built.</p>
-        </div>
-      </article>
-
-      <article class="claim">
-        <div class="stat"><span class="num slot">[colour]</span><span class="lbl">was the most popular finish, chosen by [—]% of students</span></div>
-        <div class="why">
-          <span class="eyebrow">Smart production</span>
-          <h3>Make more of what sells</h3>
-          <p>We'll make more of the most popular colours at launch and run smaller batches of the rest, so we don't sell out of favourites or get stuck with boxes of colours nobody wants.</p>
-        </div>
-      </article>
+    <div class='kpis'>
+      <div class='kpi'><span class='t'>Launch price</span><span class='n'>$29.99</span><p>Most profit of the three tested at our $18 cost. 14 of 39 (35.9%) would buy.</p></div>
+      <div class='kpi'><span class='t'>Price elasticity</span><span class='n'>1.57 · 1.80</span><p>Elastic in both tested ranges</p></div>
+      <div class='kpi'><span class='t'>Paid app</span><span class='n'>69.2%</span><p>27 of 39 said no to $3 a month</p></div>
+      <div class='kpi'><span class='t'>Buy as a gift</span><span class='n'>61.5%</span><p>24 of 39 said yes</p></div>
     </div>
+
+    <div class='sub' id='elasticity'>
+      <span class='eyebrow'>Demand and elasticity</span>
+      <h3>Fewer people buy as the price rises, and revenue falls with them.</h3>
+      <p class='lede'>We asked the same 39 people whether they would buy at three prices. The answers trace a demand curve that slopes down.</p>
+      <div class='two'>
+        <figure class='fig'>
+          <svg id='fig-demand' viewBox='0 0 560 300' role='img' aria-label='Demand curve: 28 of 39 would buy at $19.99, 21 at $23.99 and 14 at $29.99'></svg>
+          <figcaption>Each dot is how many of the 39 said they would buy at that price.</figcaption>
+        </figure>
+        <figure class='fig'>
+          <svg id='fig-rev' viewBox='0 0 560 250' role='img' aria-label='Total revenue from the 39 respondents: $559.72 at $19.99, $503.79 at $23.99 and $419.86 at $29.99'></svg>
+          <figcaption>Total revenue is price times buyers. It falls at each higher price.</figcaption>
+        </figure>
+      </div>
+      <div class='tbl-wrap'><table>
+        <thead><tr><th>Price</th><th class='n'>Buyers (of 39)</th><th class='n'>Share</th><th class='n'>Total revenue</th><th class='n'>Change vs. $19.99</th></tr></thead>
+        <tbody>
+          <tr><td>$19.99</td><td class='n'>28</td><td class='n'>71.8%</td><td class='n'>$559.72</td><td class='n'>n/a</td></tr>
+          <tr><td>$23.99</td><td class='n'>21</td><td class='n'>53.8%</td><td class='n'>$503.79</td><td class='n'>-$55.93</td></tr>
+          <tr><td>$29.99</td><td class='n'>14</td><td class='n'>35.9%</td><td class='n'>$419.86</td><td class='n'>-$139.86</td></tr>
+        </tbody>
+      </table></div>
+      <div class='two'>
+        <div class='calc'>
+          <span class='h'>Midpoint elasticity · $19.99 to $23.99</span>
+          <div class='eq'>%ΔQ<sub>d</sub> = (21 − 28) ÷ ((21 + 28) ÷ 2) = −7 ÷ 24.5 = −28.57%</div>
+          <div class='eq'>%ΔP = (23.99 − 19.99) ÷ ((23.99 + 19.99) ÷ 2) = 4.00 ÷ 21.99 = +18.19%</div>
+          <div class='eq res'>E<sub>d</sub> = |−28.57% ÷ 18.19%| = 1.57, elastic</div>
+        </div>
+        <div class='calc'>
+          <span class='h'>Midpoint elasticity · $23.99 to $29.99</span>
+          <div class='eq'>%ΔQ<sub>d</sub> = (14 − 21) ÷ ((14 + 21) ÷ 2) = −7 ÷ 17.5 = −40.00%</div>
+          <div class='eq'>%ΔP = (29.99 − 23.99) ÷ ((29.99 + 23.99) ÷ 2) = 6.00 ÷ 26.99 = +22.23%</div>
+          <div class='eq res'>E<sub>d</sub> = |−40.00% ÷ 22.23%| = 1.80, elastic</div>
+        </div>
+      </div>
+      <p class='note'>Elasticity above 1 means a price rise loses more in buyers than it earns per sale, so total revenue falls. That is the total revenue test.<sup class='fn'><a href='#src-8'>[8]</a></sup> Across the whole range, $19.99 to $29.99, E<sub>d</sub> is 1.67. We tested no price below $19.99, so $19.99 is the revenue-maximizing price among the three we tested. It is not a proven peak.</p>
+    </div>
+
+    <div class='sub' id='surplus'>
+      <span class='eyebrow'>Consumer surplus</span>
+      <h3>Buyers who would pay more than $19.99 keep the difference.</h3>
+      <p class='lede'>We also asked each person for the most they would pay. Consumer surplus is the gap between that maximum and the price, added across buyers. The form offered $0, $10, $25, $40 and $40+ as answers.</p>
+      <div class='two'>
+        <figure class='fig'>
+          <svg id='fig-cs' viewBox='0 0 560 320' role='img' aria-label='Demand built from each person stated maximum price, with consumer surplus shaded above the $19.99 price'></svg>
+          <div class='key'><span><i style='background:var(--sage)'></i>Highest price each person said they would pay</span><span><i style='background:var(--glow)'></i>Yes or no answers at the three tested prices</span><span><i style='background:var(--sage);opacity:.45'></i>Consumer surplus at $19.99</span></div>
+        </figure>
+        <div class='calc'>
+          <span class='h'>Consumer surplus at $19.99 · lower bound</span>
+          <div class='eq'>4 people with a maximum of $40 or more: 4 × ($40.00 − $19.99) = 4 × $20.01 = $80.04</div>
+          <div class='eq'>10 people with a maximum of $25: 10 × ($25.00 − $19.99) = 10 × $5.01 = $50.10</div>
+          <div class='eq res'>Total = $130.14 across 14 people</div>
+          <div class='eq'>It is a floor for two reasons. We count $40+ as $40. And 15 people who named a maximum of $10 or less still said yes at $19.99, so their surplus is missing. One of the 14 counted above answered no at $19.99. Without that response the total is $110.13 across 13 people.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class='sub' id='related'>
+      <span class='eyebrow'>Substitutes, income and complements</span>
+      <h3>Related goods and income moved demand the way theory says, mostly.</h3>
+      <figure class='fig'>
+        <svg id='fig-resp' viewBox='0 0 560 170' role='img' aria-label='Stacked bars: effect of a rival app price rise and of a 10 percent income rise on likelihood of buying'></svg>
+        <div class='key'><span><i style='background:var(--sage)'></i>Much more likely</span><span><i style='background:color-mix(in srgb,var(--sage) 55%,var(--ink-2))'></i>Slightly more likely</span><span><i style='background:#4b514b'></i>No change</span><span><i style='background:var(--glow)'></i>Less likely</span></div>
+      </figure>
+      <div class='trio'>
+        <div class='rcard'>
+          <span class='eyebrow'>Substitutes</span>
+          <h3>Rival apps raise our demand, mostly</h3>
+          <p>20 of 39 (51.3%) would be more likely to buy if a rival focus app raised its price from $5 to $10. A positive cross-price effect marks the goods as substitutes. But 10 of 39 (25.6%) said less likely, the opposite sign, so the evidence leans toward substitutes without being clean. The answers are ordered categories, so we report direction and share, not a numeric E<sub>xy</sub>.</p>
+        </div>
+        <div class='rcard'>
+          <span class='eyebrow'>Normal good</span>
+          <h3>More income, more demand</h3>
+          <p>24 of 39 (61.5%) would be more likely to buy if their disposable income rose 10%. 11 (28.2%) said no change and 4 (10.3%) said less likely. A positive income response for most respondents fits a normal good.</p>
+        </div>
+        <div class='rcard'>
+          <span class='eyebrow'>Complement</span>
+          <h3>A paid app would cost us buyers</h3>
+          <p>27 of 39 (69.2%) would not buy if the app cost $3 a month after year one. A paid app acts as a complement whose price rises from $0, which lowers demand for the bundle. So the app is free. 24 of 39 (61.5%) would buy it as a gift, which supports earning our money on hardware.</p>
+        </div>
+      </div>
+    </div>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
 
     <div class="money">
       <div class="money-head">
         <span class="eyebrow">The numbers</span>
-        <h3>From first unit to profit</h3>
+        <h3>Revenue is not profit</h3>
+        <p class='lede'>The revenue test favors the lowest tested price. Profit is revenue minus cost, so a higher cost per bundle pushes the best price up. Change the inputs to see which tested price earns the most from these 39 respondents, and how many bundles cover the startup costs.</p>
       </div>
       <div class="money-grid">
-        <div><span class="lbl">Startup costs</span><span class="num slot">$[—]</span><p>Bottle mold, sensor design, app build</p></div>
-        <div><span class="lbl">Cost per bottle</span><span class="num slot">$[—]</span><p>Materials, sensor, battery, shipping</p></div>
-        <div><span class="lbl">Selling price</span><span class="num slot">$[—]</span><p>Set from survey results above</p></div>
-        <div><span class="lbl">Break-even</span><span class="num slot">[—] units</span><p>Startup costs ÷ profit per bottle</p></div>
+        <div><span class='lbl'>Fixed costs</span><input id='startup' type='number' min='0' step='500' value='48000' aria-label='Fixed costs in dollars'><p>Our estimate: molds, electronics design and certification, launch marketing.</p></div>
+        <div><span class='lbl'>Cost per bundle</span><span class='num' id='costOut'>$18.00</span><input id='cost' type='range' min='0' max='24' step='0.25' value='18' aria-label='Cost to make one bundle in dollars'><div class='presets'><button class='chip' type='button' data-c='8' aria-pressed='false'>$8</button><button class='chip' type='button' data-c='12' aria-pressed='false'>$12</button><button class='chip' type='button' data-c='18' aria-pressed='true'>$18 our estimate</button></div><p>See the cost breakdown under Financials.</p></div>
+        <div><span class='lbl'>Selling price</span><select id='price' aria-label='Selling price'><option value='19.99'>$19.99</option><option value='23.99'>$23.99</option><option value='29.99' selected>$29.99</option></select><p>The three prices we tested.</p></div>
+        <div><span class='lbl'>Break-even</span><span class='num' id='beOut'>4,004 bundles</span><p id='beNote'>Startup costs ÷ profit per bundle</p></div>
       </div>
-      <p class="note">Making more bottles spreads startup costs across more units, so each bottle gets cheaper to make as we grow.</p>
+      <figure class='fig' style='background:var(--ink)'>
+        <svg id='fig-profit' viewBox='0 0 560 250' role='img' aria-label='Profit from the 39 respondents at each tested price for the chosen cost per bundle'></svg>
+        <figcaption id='profitNote'></figcaption>
+      </figure>
+      <p class='note'>Switch points: $19.99 earns the most profit while a bundle costs under $7.99 to make, $23.99 between $7.99 and $11.99, and $29.99 above $11.99. One supplier guide puts an insulated steel bottle alone at $9 to $12 delivered on a 1,000-unit order, before any sensor, display, battery or pad.<sup class='fn'><a href='#src-5'>[5]</a></sup> It gives no method or date, so read it as a rough floor. HidrateSpark listed its smart bottles at $60 and $80 in 2022.<sup class='fn'><a href='#src-6'>[6]</a></sup> Our full bundle is estimated at $18, above both switch points, so we launch at $29.99.</p>
+
+      <div class='sub fin' id='financials' style='margin-top:40px'>
+        <span class='eyebrow'>Financials · planning estimates</span>
+        <h3>Costs, break-even and Year 1</h3>
+        <p class='lede'>Oasis has not sold a unit, so these are planning estimates, which the project allows. The bottle price comes from a supplier guide's wholesale table.<sup class='fn'><a href='#src-5'>[5]</a></sup> Electronics and pad costs are our team's estimates.</p>
+        <div class='two'>
+          <div class='tbl-wrap'><table>
+            <thead><tr><th>Variable cost, per bundle</th><th class='n'>Cost</th></tr></thead>
+            <tbody>
+              <tr><td>Insulated steel bottle<sup class='fn'><a href='#src-5'>[5]</a></sup></td><td class='n'>$5.50</td></tr>
+              <tr><td>Smart cap: level sensor, Bluetooth chip, display, battery</td><td class='n'>$6.50</td></tr>
+              <tr><td>Focus Pad: mouse surface, charging coil, phone tag, magnets</td><td class='n'>$4.00</td></tr>
+              <tr><td>Packaging</td><td class='n'>$0.75</td></tr>
+              <tr><td>Shipping and import duties</td><td class='n'>$1.25</td></tr>
+              <tr class='tot'><td>Total variable cost</td><td class='n'>$18.00</td></tr>
+            </tbody>
+          </table></div>
+          <div class='tbl-wrap'><table>
+            <thead><tr><th>Fixed cost, before the first sale</th><th class='n'>Cost</th></tr></thead>
+            <tbody>
+              <tr><td>Bottle and cap molds, tooling</td><td class='n'>$25,000</td></tr>
+              <tr><td>Electronics design and safety certification</td><td class='n'>$20,000</td></tr>
+              <tr><td>Launch marketing</td><td class='n'>$3,000</td></tr>
+              <tr><td>App development (built by our team)</td><td class='n'>$0</td></tr>
+              <tr class='tot'><td>Total fixed cost</td><td class='n'>$48,000</td></tr>
+              <tr><td>Break-even: $48,000 ÷ ($29.99 − $18.00)</td><td class='n'>4,004 bundles</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class='two'>
+          <div class='tbl-wrap'><table>
+            <thead><tr><th>Year 1 projection</th><th class='n'>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Students reached by ads and campus ambassadors (assumption)</td><td class='n'>40,000</td></tr>
+              <tr><td>Said they would buy at $29.99</td><td class='n'>35.9%</td></tr>
+              <tr><td>Divide by 3 for the gap between saying and paying<sup class='fn'><a href='#src-1'>[1]</a></sup></td><td class='n'>÷ 3</td></tr>
+              <tr><td>Bundles sold</td><td class='n'>4,786</td></tr>
+              <tr><td>Revenue at $29.99</td><td class='n'>$143,532</td></tr>
+              <tr><td>Variable cost at $18.00</td><td class='n'>−$86,148</td></tr>
+              <tr><td>Fixed cost</td><td class='n'>−$48,000</td></tr>
+              <tr class='tot'><td>Year 1 profit</td><td class='n'>$9,384</td></tr>
+            </tbody>
+          </table></div>
+          <div class='tbl-wrap'><table>
+            <thead><tr><th>Economies of scale</th><th class='n'>1,000</th><th class='n'>4,004</th><th class='n'>10,000</th></tr></thead>
+            <tbody>
+              <tr><td>Average fixed cost (AFC = $48,000 ÷ Q)</td><td class='n'>$48.00</td><td class='n'>$11.99</td><td class='n'>$4.80</td></tr>
+              <tr><td>Average variable cost</td><td class='n'>$18.00</td><td class='n'>$18.00</td><td class='n'>$18.00</td></tr>
+              <tr class='tot'><td>Average total cost</td><td class='n'>$66.00</td><td class='n'>$29.99</td><td class='n'>$22.80</td></tr>
+            </tbody>
+          </table>
+          <p class='note' style='padding:0 16px 14px'>Spreading fixed costs over more bundles makes each one cheaper. Suppliers also charge less per bottle on bigger orders,<sup class='fn'><a href='#src-5'>[5]</a></sup> so average variable cost would fall too. We hold it at $18 to stay cautious.</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -450,39 +666,147 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
 <section id="survey">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Student survey · n = <span style="color:var(--glow)">[fill in]</span></span>
-      <h2>What students told us.</h2>
-      <p class="lede">We surveyed classmates about how much water they drink, how often their phone distracts them, and what they would pay.</p>
+      <span class='eyebrow'>The survey · n = 39</span>
+      <h2>Every question and its result.</h2>
+      <p class='lede'>The survey described the product as a phone-blocking pad plus a smart bottle that tracks hydration, then asked about prices, related goods, income and gifting. Question wording is paraphrased.</p>
     </div>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Question</th><th>What it tells us</th><th>Result</th></tr></thead>
+        <thead><tr><th>Question (paraphrased)</th><th>What it tests</th><th>Result, n = 39</th></tr></thead>
         <tbody>
-          <tr><td>Do you think you drink enough water during the school day?</td><td>Is the problem real?</td><td class="fill">[fill in]</td></tr>
-          <tr><td>How often does your phone distract you while studying?</td><td>Need for the Focus Pad</td><td class="fill">[fill in]</td></tr>
-          <tr><td>What is the most you would pay for the Oasis bottle?</td><td>Price ceiling</td><td class="fill">[fill in]</td></tr>
-          <tr><td>Would you still buy it if the price went up by $10?</td><td>Pricing power</td><td class="fill">[fill in]</td></tr>
-          <tr><td>If a Hydro Flask got cheaper, would you buy that instead?</td><td>Competitive edge</td><td class="fill">[fill in]</td></tr>
-          <tr><td>Would you pay a monthly subscription for the app? How much?</td><td>Recurring revenue</td><td class="fill">[fill in]</td></tr>
-          <tr><td>Which bottle colour would you pick?</td><td>Launch inventory</td><td class="fill">[fill in]</td></tr>
+          <tr><td>On average, how many hours a day of deep study do you do?</td><td>Who studies long enough to need it</td><td class='fill'>Under 2 hrs 16 · 2 to 4 hrs 16 · 4 to 6 hrs 5 · 8+ hrs 2</td></tr>
+          <tr><td>How often does your phone distract you while studying? (31 answered)</td><td>Need for the Focus Pad</td><td class='fill'>Sometimes 15 (48.4%) · Often 9 (29.0%) · Always 7 (22.6%)</td></tr>
+          <tr><td>Would you recommend the product to someone you know?</td><td>Word of mouth</td><td class='fill'>Yes 30 (76.9%) · No 9 (23.1%)</td></tr>
+          <tr><td>Rate the product from 1 to 5 stars</td><td>Satisfaction</td><td class='fill'>Average 3.56 · 4 or 5 stars: 24 (61.5%) · 5 stars 10 · 4 stars 14 · 3 stars 9 · 1 star 6</td></tr>
+          <tr><td>What is the most you would pay?</td><td>Willingness to pay</td><td class='fill'>$0 8 (20.5%) · $10 17 (43.6%) · $25 10 (25.6%) · $40 3 (7.7%) · $40+ 1 (2.6%)</td></tr>
+          <tr><td>Would you buy at a retail price of $29.99?</td><td>Quantity demanded</td><td class='fill'>Yes 14 (35.9%) · No 25 (64.1%)</td></tr>
+          <tr><td>Would you buy at a retail price of $19.99?</td><td>Quantity demanded</td><td class='fill'>Yes 28 (71.8%) · No 11 (28.2%)</td></tr>
+          <tr><td>Would you still buy if the price rose 20%, from $19.99 to $23.99?</td><td>Quantity demanded</td><td class='fill'>Yes 21 (53.8%) · No 18 (46.2%)</td></tr>
+          <tr><td>If a rival focus app like Forest or Freedom raised its subscription from $5 to $10, how much more likely are you to buy ours?</td><td>Cross-price elasticity</td><td class='fill'>Much more 7 · Slightly more 13 · No change 9 · Less likely 10</td></tr>
+          <tr><td>If your disposable income rose 10%, how much more likely are you to buy?</td><td>Income elasticity</td><td class='fill'>Much more 10 · Slightly more 14 · No change 11 · Less likely 4</td></tr>
+          <tr><td>Would you still buy if the app cost $3 a month after the first year?</td><td>Complementary good</td><td class='fill'>No 27 (69.2%) · Yes 12 (30.8%)</td></tr>
+          <tr><td>Would you buy it as a gift for someone?</td><td>Gift demand</td><td class='fill'>Yes 24 (61.5%) · No 15 (38.5%)</td></tr>
+          <tr><td>Where do you mainly study?</td><td>Who answered</td><td class='fill'>At home 37 (94.9%) · On-campus library 2 (5.1%)</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">The rubric asks for 15–20 responses or more so the claims hold up.</p>
+    <div class='sub' id='method'>
+      <span class='eyebrow'>Method and cleaning</span>
+      <h3>How we collected and cleaned the answers</h3>
+      <ul class='facts'>
+        <li><b>Who answered.</b> Classmates at one school, through a Google Form. 43 people responded.</li>
+        <li><b>What we removed.</b> Four responses, before any calculation: one left four questions blank, two each left one question blank, and one typed words where a 1 to 5 star rating belonged. A blank or invalid answer removes the whole response. 39 remain, more than double the 15 to 20 the project asks for.</li>
+        <li><b>Phone question.</b> We added the phone-distraction question after the first responses came in, so 31 of the 39 answered it. It is reported on its own and used in no calculation.</li>
+        <li><b>Question order.</b> The form asked the price questions in this order: $29.99, then $19.99, then $23.99.</li>
+        <li><b>Limits.</b> A convenience sample, and 37 of 39 mainly study at home, so the results describe this group. With 39 answers, the 71.8% who said yes at $19.99 carries a margin of error of about 14 percentage points.</li>
+      </ul>
+    </div>
+
+    <div class='sub' id='words'>
+      <span class='eyebrow'>In their words</span>
+      <h3>What respondents wrote</h3>
+      <div class='quotes'>
+        <div class='qt'><q>Good idea</q><small>Respondent comment</small></div>
+        <div class='qt'><q>great product!</q><small>Respondent comment</small></div>
+        <div class='qt'><q>No subscription!</q><small>Matches the 27 of 39 who said no to $3 a month.</small></div>
+        <div class='qt'><p>One respondent felt the market is already crowded with free alternatives.</p><small>Paraphrased. That response is not in the counts because its rating was typed as text.</small></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="team">
+<section id='reflection'>
+  <div class='wrap'>
+    <div class='sec-head'>
+      <span class='eyebrow'>Reflection</span>
+      <h2>Where the theory held and where it slipped.</h2>
+      <p class='lede'>AP Microeconomics gave us the tools to read our survey. The same 39 responses showed where those tools need help.</p>
+    </div>
+    <div class='refl'>
+      <article class='rcard good'>
+        <span class='eyebrow'>Where it held</span>
+        <h3>Demand slopes down and complements bite</h3>
+        <p>Buyers fell from 28 to 21 to 14 as the price rose from $19.99 to $29.99. The midpoint elasticities of 1.57 and 1.80 agree, and the total revenue test confirms it: demand is elastic, so each price rise lowered revenue.<sup class='fn'><a href='#src-8'>[8]</a></sup> The $3 a month subscription behaved like a complement whose price rose from zero, and 27 of 39 said it would stop them buying.</p>
+        <p>Income and substitute questions leaned the way theory predicts too. 24 of 39 were more likely to buy with higher income, and 20 of 39 were more likely to buy when a rival app raised its price.</p>
+      </article>
+      <article class='rcard warn'>
+        <span class='eyebrow'>Where it slipped</span>
+        <h3>Two ways of asking gave two demand curves</h3>
+        <p>AP Micro gives each buyer one maximum price. We asked for it directly and also asked yes or no at fixed prices, and the answers disagree. By the maximum-price question, 4 of 39 would pay $29.99. By the yes or no question, 14 said they would, 3.5 times as many. Fifteen of the 25 people who named a maximum of $10 or less still said yes at $19.99.</p>
+        <p>Our survey cannot separate three explanations. The $10 answer was a wide bucket that may have covered prices up to $24. Saying yes costs nothing, and a meta-analysis of stated-value studies found people overstate by about three times on average when nothing real is at stake.<sup class='fn'><a href='#src-1'>[1]</a></sup> And our form asked about $29.99 first, so $19.99 may have looked like a discount. Anchoring of that kind is well documented,<sup class='fn'><a href='#src-2'>[2]</a></sup> and Ariely, Loewenstein and Prelec showed that arbitrary anchors can shift valuations while demand curves still look orderly.<sup class='fn'><a href='#src-3'>[3]</a></sup></p>
+      </article>
+      <article class='rcard warn'>
+        <span class='eyebrow'>What the test cannot do</span>
+        <h3>Revenue is not profit</h3>
+        <p>Elastic demand says a lower price earns more revenue. It cannot say which price earns more profit, because that also depends on cost. Dropping from $29.99 to $19.99 adds 14 buyers and $139.86 of revenue, but making those 14 bundles at $18 each costs $252. The extra revenue is smaller than the extra cost, so we launch at $29.99 even though $19.99 wins the revenue test. Our cost figures are estimates, and our respondents saw no rival prices. HidrateSpark sells smart bottles at $60 and $80,<sup class='fn'><a href='#src-6'>[6]</a></sup> so $29.99 may look cheap to a buyer who compares.</p>
+      </article>
+      <article class='rcard warn'>
+        <span class='eyebrow'>Sample and noise</span>
+        <h3>39 classmates is a small, friendly sample</h3>
+        <p>Everyone who answered is a classmate at one school. The 71.8% who said yes at $19.99 has a margin of error near 14 points either way. Four respondents contradicted the law of demand in their own answers, such as yes at $29.99 but no at $23.99, even though the group result slopes down.</p>
+      </article>
+      <article class='rcard good'>
+        <span class='eyebrow'>Beyond AP Micro</span>
+        <h3>Bundles and free goods</h3>
+        <p>We sell the Focus Pad and the bottle as one bundle. Adams and Yellen showed that bundling can work as a form of price discrimination, because it changes how widely buyers differ in what they will pay for the whole package.<sup class='fn'><a href='#src-4'>[4]</a></sup> We only tested the bundle, so we cannot say whether selling the parts separately would earn more. The free app follows freemium logic, where a free basic product earns its keep by lifting sales elsewhere, and Niculescu and Wu model when that pays.<sup class='fn'><a href='#src-7'>[7]</a></sup> Our 27 of 39 against a paid app fits a hardware-first plan.</p>
+      </article>
+      <article class='rcard'>
+        <span class='eyebrow'>Next</span>
+        <h3>What we would test next</h3>
+        <ul class='next'>
+          <li>Randomize the order of the price questions across respondents, to separate anchoring from real demand.</li>
+          <li>Ask for a small pre-order deposit in place of a yes or no.</li>
+          <li>Test prices below $19.99, to find where revenue peaks.</li>
+          <li>Get supplier quotes for the sensor, display, battery and pad.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id='team'>
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Executive board</span>
       <h2>The people behind Oasis.</h2>
+      <p class='lede'>We interviewed each other about costs, production, profit and competition. Every number in these answers comes from this page.</p>
     </div>
-    <div class="team">
-      <div class="member"><div class="avatar" aria-hidden="true">A</div><span class="role">CEO</span><h3>[Name]</h3><q>Interview quote goes here.</q><p>Sets the vision and runs the pitch.</p></div>
-      <div class="member"><div class="avatar" aria-hidden="true">B</div><span class="role">CFO</span><h3>[Name]</h3><q>Interview quote goes here.</q><p>Owns costs, pricing and the profit model.</p></div>
-      <div class="member"><div class="avatar" aria-hidden="true">C</div><span class="role">CTO</span><h3>[Name]</h3><q>Interview quote goes here.</q><p>Leads the bottle sensor, pad and app design.</p></div>
-      <div class="member"><div class="avatar" aria-hidden="true">D</div><span class="role">CMO</span><h3>[Name]</h3><q>Interview quote goes here.</q><p>Runs the survey and the brand.</p></div>
+    <div class='ivs'>
+      <article class='iv lead'>
+        <div class='iv-head'><div class='avatar' aria-hidden='true'>S</div><div><span class='eyebrow'>CEO · and Chief Hydration Officer</span><h3>Suneet</h3></div></div>
+        <dl class='lead-cols'>
+          <div><dt>What is Oasis, in one sentence?</dt><dd>A smart insulated bottle and a foldable desk pad sold together for $29.99. The bottle tracks how much you drink, and the pad charges it and locks your distracting apps while your phone sits on it.</dd></div>
+          <div><dt>Why sell the two together?</dt><dd>The students who lose water breaks to long study sessions are the same ones who lose focus to their phones. Bundling lets one price cover buyers who value the two parts differently, which is the idea Adams and Yellen wrote about.<sup class='fn'><a href='#src-4'>[4]</a></sup> The honest risk is that we only tested the bundle, never the parts on their own.</dd></div>
+          <div><dt>What market structure are you in?</dt><dd>Monopolistic competition. There are many sellers of bottles and focus tools, anyone can order insulated bottles from a factory, and every product is a little different. That gives us a demand curve that slopes down, and our survey shows it: 14, then 21, then 28 buyers as the price falls. We have some pricing power, but not much, because demand is elastic at 1.57 to 1.80.</dd></div>
+          <div><dt>Who are you really competing with?</dt><dd>Three groups. Smart bottles like HidrateSpark at $60 to $80,<sup class='fn'><a href='#src-6'>[6]</a></sup> plain insulated bottles, and free phone tools like Screen Time or focus apps like Forest. The free tools worry me most, and one respondent said exactly that. We beat HidrateSpark on price, and we give people a physical habit no app can: you put the phone down.</dd></div>
+          <div><dt>Your survey says $19.99 brings in the most revenue. Why launch at $29.99?</dt><dd>Because revenue isn't profit. Each bundle costs us about $18. Going from $29.99 down to $19.99 wins 14 more buyers and $139.86 more revenue, but those 14 bundles cost $252 to make. Marginal revenue is below marginal cost, so the lower price would lose us money. Among our 39 respondents, $29.99 leaves $167.86 after cost and $19.99 leaves $55.72.</dd></div>
+          <div><dt>What happens in the long run?</dt><dd>If we earn economic profit, others copy us. Cheaper smart bottles show up, our demand shifts left and gets more elastic, and profit gets squeezed toward zero. To hold it off we compete on things besides price: the brand, six colours, the app's block list, and gifting, since 24 of 39 said they'd buy one as a gift.</dd></div>
+          <div><dt>What is your biggest risk?</dt><dd>Our demand numbers are what people said, not what they paid. Research finds people overstate what they'd pay by about three times when no money changes hands,<sup class='fn'><a href='#src-1'>[1]</a></sup> so our Year 1 plan divides survey interest by three. Even then we sell 4,786 bundles and clear our 4,004 break-even.</dd></div>
+          <div><dt>How do you know anyone wants this?</dt><dd>We asked. A Google Form went to classmates, 43 answered, and we kept the 39 who answered every question properly. 30 of those 39 said they would recommend it to someone they know.</dd></div>
+          <div><dt>What shifts your demand curve?</dt><dd>Income and rival prices. 24 of 39 would be more likely to buy with 10% more to spend, so Oasis is a normal good. 20 of 39 would be more likely to buy if focus apps doubled their price, so those apps act as substitutes.</dd></div>
+          <div><dt>How will you reach buyers?</dt><dd>Gift season, campus ambassadors and short study-desk videos. Our plan assumes we reach 40,000 students in Year 1.</dd></div>
+          <div><dt>Why are you also Chief Hydration Officer?</dt><dd>Someone had to drink all the test water. I've been very hydrated this semester.</dd></div>
+        </dl>
+      </article>
+      <div class='iv-grid'>
+        <article class='iv'>
+          <div class='iv-head'><div class='avatar' aria-hidden='true'>H</div><div><span class='eyebrow'>CFO · Keeper of the Spreadsheet</span><h3>Harsh</h3></div></div>
+          <dl>
+            <div><dt>What are your fixed costs?</dt><dd>$48,000 before we sell anything: $25,000 for molds and tooling, $20,000 for electronics design and safety certification, and $3,000 for launch marketing. They stay the same whether we make 1 bundle or 10,000.</dd></div>
+            <div><dt>And variable costs?</dt><dd>About $18 per bundle: $5.50 bottle, $6.50 smart cap, $4.00 pad, $0.75 packaging and $1.25 shipping. Those rise with every bundle we make.</dd></div>
+            <div><dt>When do you break even?</dt><dd>Each $29.99 sale leaves $11.99 after variable cost. $48,000 ÷ $11.99 is 4,004 bundles.</dd></div>
+            <div><dt>Do you get economies of scale?</dt><dd>Yes. Average fixed cost is $48 a bundle at 1,000 units and $4.80 at 10,000, so average total cost falls from $66 to $22.80.</dd></div>
+          </dl>
+        </article>
+        <article class='iv'>
+          <div class='iv-head'><div class='avatar' aria-hidden='true'>E</div><div><span class='eyebrow'>CTO · Chief Sip Technologist</span><h3>Edward</h3></div></div>
+          <dl>
+            <div><dt>How does Oasis get made?</dt><dd>A contract factory makes the steel bottle. We design the smart cap and the pad, then assemble and test them before they ship.</dd></div>
+            <div><dt>Where do you hit diminishing returns?</dt><dd>At the test station. A second worker on cap assembly nearly doubles output, but with one test station shared, each extra worker after that adds less. The fixed equipment becomes the bottleneck.</dd></div>
+            <div><dt>Why is the app free?</dt><dd>We build it ourselves, and one more user costs almost nothing. 27 of 39 said a $3 a month fee would stop them buying, so charging would cost more hardware sales than it earns.</dd></div>
+          </dl>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -492,13 +816,33 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     <div class="sec-head">
       <span class="eyebrow">Shark Tank</span>
       <h2>Our ask.</h2>
-      <p class="lede">What we're asking the Sharks for and how we'd spend it. Keep the numbers in the same range as the Sharks' budgets.</p>
+      <p class='lede'>Each Shark gets $100,000 for every Product Development group in the class. With three groups, that is $300,000 per Shark, so our ask is a quarter of one Shark's budget. Change the amount or the equity to try other offers.</p>
     </div>
     <div class="pitch">
-      <div><span class="eyebrow">Investment</span><div class="v">$[fill in]</div><p>For [fill in]% equity in Oasis.</p></div>
-      <div><span class="eyebrow">Valuation</span><div class="v">$[fill in]</div><p>Investment ÷ equity offered.</p></div>
-      <div><span class="eyebrow">Use of funds</span><div class="v" style="font-size:1.6rem">Tooling · Sensors · App</div><p>Bottle mold and first production run, sensor and battery supply, app development.</p></div>
+      <div><span class='eyebrow'>Investment</span><div class='v' id='pInv'>$75,000</div><p>$<input id='invest' type='number' min='0' step='5000' value='75000' aria-label='Investment asked for in dollars' style='width:110px'> for <input id='equity' type='number' min='1' max='100' step='1' value='15' aria-label='Equity offered in percent'>% equity in Oasis.</p></div>
+      <div><span class='eyebrow'>Valuation</span><div class='v' id='pVal'>$500,000</div><p>Investment ÷ equity offered.</p></div>
+      <div><span class='eyebrow'>Use of funds</span><div class='v' style='font-size:1.6rem'>Tooling · Design · First run</div><p>$48,000 covers our fixed costs. $27,000 makes the first 1,500 bundles at $18 each. Total: $75,000.</p></div>
     </div>
+  </div>
+</section>
+
+<section id='sources'>
+  <div class='wrap'>
+    <div class='sec-head'>
+      <span class='eyebrow'>Sources</span>
+      <h2>Where the numbers and ideas come from.</h2>
+      <p class='lede'>All survey figures come from our own Google Form: 43 responses, cleaned to 39 (see The survey). Outside sources are listed below.</p>
+    </div>
+    <ol class='src'>
+      <li id='src-1'>List, J. A., &amp; Gallet, C. A. (2001). What experimental protocol influence disparities between actual and hypothetical stated values? <i>Environmental and Resource Economics</i>, 20(3), 241–254. <a href='https://doi.org/10.1023/A:1012791822804'>doi.org/10.1023/A:1012791822804</a></li>
+      <li id='src-2'>Tversky, A., &amp; Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. <i>Science</i>, 185(4157), 1124–1131.</li>
+      <li id='src-3'>Ariely, D., Loewenstein, G., &amp; Prelec, D. (2003). “Coherent arbitrariness”: Stable demand curves without stable preferences. <i>Quarterly Journal of Economics</i>, 118(1), 73–105. <a href='https://doi.org/10.1162/00335530360535153'>doi.org/10.1162/00335530360535153</a></li>
+      <li id='src-4'>Adams, W. J., &amp; Yellen, J. L. (1976). Commodity bundling and the burden of monopoly. <i>Quarterly Journal of Economics</i>, 90(3), 475–498.</li>
+      <li id='src-5'>Alibaba.com Seller Blog (undated). Insulated Water Bottle Specifications: Your Complete B2B Sourcing Guide. Cites landed costs of USD 9 to 12 per unit for 1,000-unit vacuum bottle orders by ocean freight, duties included, with no stated method. Its wholesale table lists double-wall 304 steel bottles at USD 4.50 to 6.50 each for 1,000 to 3,000 units and USD 4 to 6 for 3,000 or more, before shipping. <a href='https://seller.alibaba.com/blogs/2026/southeast-asia/home-kitchen/insulated-bottle-specifications-sourcing-guide-alibaba-b2b'>seller.alibaba.com</a></li>
+      <li id='src-6'>MacRumors (April 25, 2022). Report on HidrateSpark smart water bottles sold in Apple stores, listing the PRO STEEL at $80 and the PRO at $60. <a href='https://www.macrumors.com/2022/04/25/hidratespark-smart-water-bottles-apple/'>macrumors.com</a></li>
+      <li id='src-7'>Niculescu, M. F., &amp; Wu, D. J. (2014). Economics of free under perpetual licensing: Implications for the software industry. <i>Information Systems Research</i>, 25(1), 173–199. <a href='https://doi.org/10.1287/isre.2013.0508'>doi.org/10.1287/isre.2013.0508</a></li>
+      <li id='src-8'>OpenStax. <i>Principles of Economics 3e</i>, sections 5.1 (Price Elasticity of Demand and Price Elasticity of Supply) and 5.3 (Elasticity and Pricing). <a href='https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply'>openstax.org</a></li>
+    </ol>
   </div>
 </section>
 
@@ -553,5 +897,131 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
   document.getElementById('total').firstChild.nodeValue = ml.reduce((a, b) => a + b, 0).toLocaleString();
 })();
 </script>
-</body>
-</html>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const fmt = (v, d) => v.toLocaleString('en-US', {minimumFractionDigits: d === undefined ? 2 : d, maximumFractionDigits: d === undefined ? 2 : d});
+  const usd = (v, d) => '$' + fmt(v, d);
+  const money = v => (v < 0 ? '-' : '') + usd(Math.abs(v));
+  const P = [19.99, 23.99, 29.99], Q = [28, 21, 14], N = 39;
+  const mk = (svg, tag, attrs, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  };
+  const axes = (svg, o) => {
+    const sx = v => o.L + (o.W - o.L - o.R) * (v - o.xmin) / (o.xmax - o.xmin);
+    const sy = v => o.H - o.B - (o.H - o.T - o.B) * (v - o.ymin) / (o.ymax - o.ymin);
+    o.yt.forEach(v => {
+      mk(svg, 'line', {x1: o.L, x2: o.W - o.R, y1: sy(v), y2: sy(v), style: 'stroke:var(--line);stroke-width:1'});
+      mk(svg, 'text', {x: o.L - 8, y: sy(v) + 3, 'text-anchor': 'end'}, '$' + v);
+    });
+    o.xt.forEach(v => mk(svg, 'text', {x: sx(v), y: o.H - o.B + 16, 'text-anchor': 'middle'}, v));
+    return {sx, sy};
+  };
+
+  (() => {
+    const svg = $('fig-demand'), W = 560, H = 300;
+    const a = axes(svg, {W, H, L: 52, R: 16, T: 22, B: 44, xmin: 0, xmax: 40, ymin: 16, ymax: 32, xt: [0, 10, 20, 30, 40], yt: [16, 20, 24, 28, 32]});
+    mk(svg, 'text', {x: 52, y: 12}, 'Price');
+    mk(svg, 'text', {x: 298, y: H - 6, 'text-anchor': 'middle'}, 'Buyers out of 39');
+    mk(svg, 'polyline', {points: Q.map((q, i) => a.sx(q) + ',' + a.sy(P[i])).join(' '), style: 'fill:none;stroke:var(--sage);stroke-width:2'});
+    Q.forEach((q, i) => {
+      const x = a.sx(q), y = a.sy(P[i]);
+      mk(svg, 'circle', {cx: x, cy: y, r: 6, style: 'fill:var(--sage)'});
+      mk(svg, 'text', {x: x + 12, y: y - 18, class: 'hi'}, usd(P[i]));
+      mk(svg, 'text', {x: x + 12, y: y - 6}, q + ' buyers (' + fmt(100 * q / N, 1) + '%)');
+    });
+  })();
+
+  (() => {
+    const svg = $('fig-rev'), W = 560, H = 250;
+    const a = axes(svg, {W, H, L: 52, R: 16, T: 18, B: 36, xmin: 0, xmax: 3, ymin: 0, ymax: 600, xt: [], yt: [0, 200, 400, 600]});
+    P.forEach((p, i) => {
+      const cx = a.sx(i + 0.5), v = p * Q[i];
+      mk(svg, 'rect', {x: cx - 45, y: a.sy(v), width: 90, height: a.sy(0) - a.sy(v), rx: 4, style: 'fill:var(--sage);opacity:' + (i === 0 ? 1 : 0.5)});
+      mk(svg, 'text', {x: cx, y: a.sy(v) - 6, 'text-anchor': 'middle', class: 'hi'}, usd(v));
+      mk(svg, 'text', {x: cx, y: H - 14, 'text-anchor': 'middle'}, usd(p) + ' × ' + Q[i]);
+    });
+  })();
+
+  (() => {
+    const svg = $('fig-cs'), W = 560, H = 320;
+    const a = axes(svg, {W, H, L: 52, R: 16, T: 22, B: 44, xmin: 0, xmax: 39, ymin: 0, ymax: 45, xt: [0, 10, 20, 30, 39], yt: [0, 10, 20, 30, 40]});
+    mk(svg, 'text', {x: 52, y: 12}, 'Price');
+    mk(svg, 'text', {x: 298, y: H - 6, 'text-anchor': 'middle'}, 'Buyers out of 39');
+    mk(svg, 'rect', {x: a.sx(0), y: a.sy(40), width: a.sx(4) - a.sx(0), height: a.sy(19.99) - a.sy(40), style: 'fill:var(--sage);opacity:.45'});
+    mk(svg, 'rect', {x: a.sx(4), y: a.sy(25), width: a.sx(14) - a.sx(4), height: a.sy(19.99) - a.sy(25), style: 'fill:var(--sage);opacity:.45'});
+    mk(svg, 'line', {x1: a.sx(0), x2: a.sx(39), y1: a.sy(19.99), y2: a.sy(19.99), style: 'stroke:var(--paper);stroke-dasharray:4 4;stroke-width:1'});
+    mk(svg, 'text', {x: a.sx(39), y: a.sy(19.99) - 6, 'text-anchor': 'end'}, 'Price $19.99');
+    const pts = [[0, 40], [4, 40], [4, 25], [14, 25], [14, 10], [31, 10], [31, 0], [39, 0]];
+    mk(svg, 'polyline', {points: pts.map(p => a.sx(p[0]) + ',' + a.sy(p[1])).join(' '), style: 'fill:none;stroke:var(--sage);stroke-width:2'});
+    Q.forEach((q, i) => mk(svg, 'circle', {cx: a.sx(q), cy: a.sy(P[i]), r: 5.5, style: 'fill:var(--glow)'}));
+    mk(svg, 'text', {x: a.sx(5), y: a.sy(32), class: 'hi'}, 'Surplus $130.14');
+  })();
+
+  (() => {
+    const svg = $('fig-resp');
+    const rows = [['A rival focus app raises its price from $5 to $10', [7, 13, 9, 10]], ['Your disposable income rises 10%', [10, 14, 11, 4]]];
+    const fills = ['var(--sage)', 'color-mix(in srgb,var(--sage) 55%,var(--ink-2))', '#4b514b', 'var(--glow)'];
+    const inks = ['#0b0c0b', '#0b0c0b', '#e9ebe4', '#0b0c0b'];
+    rows.forEach((r, i) => {
+      const y = 40 + i * 76;
+      let x = 16;
+      mk(svg, 'text', {x: 16, y: y - 12, class: 'hi'}, r[0]);
+      r[1].forEach((c, j) => {
+        const w = 528 * c / N;
+        mk(svg, 'rect', {x: x, y: y, width: w - 2, height: 30, rx: 4, style: 'fill:' + fills[j]});
+        mk(svg, 'text', {x: x + (w - 2) / 2, y: y + 19, 'text-anchor': 'middle', style: 'fill:' + inks[j]}, c);
+        x += w;
+      });
+    });
+  })();
+
+  const prof = $('fig-profit');
+  const drawProfit = c => {
+    prof.innerHTML = '';
+    const W = 560, H = 250;
+    const vals = P.map((p, i) => (p - c) * Q[i]);
+    const best = vals.indexOf(Math.max.apply(null, vals));
+    const a = axes(prof, {W, H, L: 52, R: 16, T: 18, B: 36, xmin: 0, xmax: 3, ymin: 0, ymax: 600, xt: [], yt: [0, 200, 400, 600]});
+    vals.forEach((v, i) => {
+      const cx = a.sx(i + 0.5), h = Math.max(v, 0);
+      mk(prof, 'rect', {x: cx - 45, y: a.sy(h), width: 90, height: a.sy(0) - a.sy(h), rx: 4, style: 'fill:var(--sage);opacity:' + (i === best ? 1 : 0.4)});
+      mk(prof, 'text', {x: cx, y: a.sy(h) - 6, 'text-anchor': 'middle', class: 'hi'}, money(v));
+      mk(prof, 'text', {x: cx, y: H - 14, 'text-anchor': 'middle'}, usd(P[i]) + (i === best ? ' · best' : ''));
+    });
+    return {vals: vals, best: best};
+  };
+
+  const cost = $('cost'), price = $('price'), startup = $('startup'), equity = $('equity'), invest = $('invest');
+  const render = () => {
+    const c = +cost.value, p = +price.value;
+    const s = Math.max(0, +startup.value || 0);
+    const e = Math.min(100, Math.max(1, +equity.value || 10));
+    $('costOut').textContent = usd(c);
+    const r = drawProfit(c);
+    $('profitNote').textContent = 'At ' + usd(c) + ' per bundle, profit from the 39 respondents is ' + money(r.vals[0]) + ' at $19.99, ' + money(r.vals[1]) + ' at $23.99 and ' + money(r.vals[2]) + ' at $29.99. Best tested price: ' + usd(P[r.best]) + '.';
+    const m = p - c;
+    if (m > 0) {
+      $('beOut').textContent = Math.ceil(s / m).toLocaleString('en-US') + ' bundles';
+      $('beNote').textContent = 'Each bundle leaves ' + usd(m) + ' after cost. ' + usd(s, 0) + ' of startup costs ÷ ' + usd(m) + '.';
+    } else {
+      $('beOut').textContent = 'No break-even';
+      $('beNote').textContent = 'At this price each bundle loses money, so more sales never cover startup costs.';
+    }
+    const inv = Math.max(0, +invest.value || 0);
+    $('pInv').textContent = usd(inv, 0);
+    $('pVal').textContent = usd(inv / (e / 100), 0);
+    document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.c === c)));
+  };
+  [cost, price, startup, equity, invest].forEach(el => el.addEventListener('input', render));
+  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { cost.value = b.dataset.c; render(); }));
+  render();
+})();
+</script>
+</body></html>
