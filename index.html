@@ -230,7 +230,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.vids{grid-template-columns:minmax(0,360px)}}
 .vid{margin:0;display:grid;gap:10px}
 .vid video{width:100%;aspect-ratio:9/16;background:var(--ink-2);border:1px solid var(--line);border-radius:18px;display:block;object-fit:cover}
-.vid figcaption{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:.88rem}
+.vid figcaption{display:grid;gap:4px;color:var(--muted);font-size:.88rem}
+.vid .vname{font-family:var(--f-display);font-size:1.5rem;color:var(--paper);line-height:1.1}
+.vid .vlen{font-size:.82rem}
 .rcard p b{color:var(--paper);font-weight:500}
 .rcard.good{border-color:color-mix(in srgb,var(--sage) 45%,var(--line))}
 .rcard.warn{border-color:color-mix(in srgb,var(--glow) 45%,var(--line))}
@@ -742,16 +744,16 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     </div>
     <div class='vids'>
       <figure class='vid'>
-        <video controls preload='metadata' playsinline src='interview-1.mp4#t=0.5' aria-label='Executive board interview 1'></video>
-        <figcaption><span class='eyebrow'>Interview 1</span><span>3 min</span></figcaption>
+        <video controls preload='metadata' playsinline src='interview-1.mp4#t=0.5' aria-label='Interview with Suneet, CEO'></video>
+        <figcaption><span class='vname'>Suneet</span><span class='eyebrow'>CEO · Chief Hydration Officer</span><span class='vlen'>3 min</span></figcaption>
       </figure>
       <figure class='vid'>
-        <video controls preload='metadata' playsinline src='interview-2.mp4#t=0.5' aria-label='Executive board interview 2'></video>
-        <figcaption><span class='eyebrow'>Interview 2</span><span>1.5 min</span></figcaption>
+        <video controls preload='metadata' playsinline src='interview-2.mp4#t=0.5' aria-label='Interview with Edward, CTO'></video>
+        <figcaption><span class='vname'>Edward</span><span class='eyebrow'>CTO · Chief Sip Technologist</span><span class='vlen'>1.5 min</span></figcaption>
       </figure>
       <figure class='vid'>
-        <video controls preload='metadata' playsinline src='interview-3.mp4#t=0.5' aria-label='Executive board interview 3'></video>
-        <figcaption><span class='eyebrow'>Interview 3</span><span>1.5 min</span></figcaption>
+        <video controls preload='metadata' playsinline src='interview-3.mp4#t=0.5' aria-label='Interview with Harsh, CFO'></video>
+        <figcaption><span class='vname'>Harsh</span><span class='eyebrow'>CFO · Keeper of the Spreadsheet</span><span class='vlen'>1.5 min</span></figcaption>
       </figure>
     </div>
   </div>
