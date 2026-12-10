@@ -226,6 +226,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .qc .q{color:var(--muted);font-size:.9rem}
 .qc .n{font-family:var(--f-display);font-size:2.2rem;line-height:1;color:var(--paper)}
 .qc p{color:var(--muted);font-size:.85rem}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:760px){.vids{grid-template-columns:minmax(0,360px)}}
+.vid{margin:0;display:grid;gap:10px}
+.vid video{width:100%;aspect-ratio:9/16;background:var(--ink-2);border:1px solid var(--line);border-radius:18px;display:block;object-fit:cover}
+.vid figcaption{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:.88rem}
 .rcard p b{color:var(--paper);font-weight:500}
 .rcard.good{border-color:color-mix(in srgb,var(--sage) 45%,var(--line))}
 .rcard.warn{border-color:color-mix(in srgb,var(--glow) 45%,var(--line))}
@@ -729,47 +734,25 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
 </section>
 
 <section id='team'>
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Executive board</span>
-      <h2>The people behind Oasis.</h2>
-      <p class='lede'>We interviewed each other about costs, production, profit and competition. Every number in these answers comes from this page.</p>
+  <div class='wrap'>
+    <div class='sec-head'>
+      <span class='eyebrow'>Executive board</span>
+      <h2>Interviews with our team.</h2>
+      <p class='lede'>We interviewed each other about costs, production, profit and competition.</p>
     </div>
-    <div class='ivs'>
-      <article class='iv lead'>
-        <div class='iv-head'><div class='avatar' aria-hidden='true'>S</div><div><span class='eyebrow'>CEO · and Chief Hydration Officer</span><h3>Suneet</h3></div></div>
-        <dl class='lead-cols'>
-          <div><dt>What is Oasis, in one sentence?</dt><dd>A smart insulated bottle and a foldable desk pad sold together for $29.99. The bottle tracks how much you drink, and the pad charges it and locks your distracting apps while your phone sits on it.</dd></div>
-          <div><dt>Why sell the two together?</dt><dd>The students who lose water breaks to long study sessions are the same ones who lose focus to their phones. Bundling lets one price cover buyers who value the two parts differently, which is the idea Adams and Yellen wrote about.<sup class='fn'><a href='#src-4'>[4]</a></sup> The honest risk is that we only tested the bundle, never the parts on their own.</dd></div>
-          <div><dt>Who are you really competing with?</dt><dd>Three groups. Smart bottles like HidrateSpark at $60 to $80,<sup class='fn'><a href='#src-6'>[6]</a></sup> plain insulated bottles, and free phone tools like Screen Time or focus apps like Forest. The free tools worry me most, and one respondent said exactly that. We beat HidrateSpark on price, and we give people a physical habit no app can: you put the phone down.</dd></div>
-          <div><dt>Your survey says $19.99 brings in the most revenue. Why launch at $29.99?</dt><dd>Because revenue isn't profit. Each bundle costs us about $18. Going from $29.99 down to $19.99 wins 14 more buyers and $139.86 more revenue, but those 14 bundles cost $252 to make. Marginal revenue is below marginal cost, so the lower price would lose us money. Among our 39 respondents, $29.99 leaves $167.86 after cost and $19.99 leaves $55.72.</dd></div>
-          <div><dt>What happens in the long run?</dt><dd>If we earn economic profit, others copy us. Cheaper smart bottles show up, our demand shifts left and gets more elastic, and profit gets squeezed toward zero. To hold it off we compete on things besides price: the brand, six colours, the app's block list, and gifting, since 24 of 39 said they'd buy one as a gift.</dd></div>
-          <div><dt>What is your biggest risk?</dt><dd>Our survey asked what people <i>would</i> do, not what they actually paid. People often say yes to a survey and then don't buy. So real sales could be lower than our survey shows. To be safe, we make bundles in batches: 1,500 first, then more only as they sell, so we don't get stuck with boxes we can't sell.</dd></div>
-          <div><dt>How do you know anyone wants this?</dt><dd>We asked. We collected reviews through a Google Form. 43 people answered, and we kept the 39 who answered every question properly. 30 of those 39 said they would recommend it to someone they know.</dd></div>
-          <div><dt>What shifts your demand curve?</dt><dd>Income and rival prices. 24 of 39 would be more likely to buy with 10% more to spend, so Oasis is a normal good. 20 of 39 would be more likely to buy if focus apps doubled their price, so those apps act as substitutes.</dd></div>
-          <div><dt>How will you reach buyers?</dt><dd>Gift season, campus ambassadors and short study-desk videos.</dd></div>
-          <div><dt>Why are you also Chief Hydration Officer?</dt><dd>Someone had to drink all the test water. I've been very hydrated this semester.</dd></div>
-        </dl>
-      </article>
-      <div class='iv-grid'>
-        <article class='iv'>
-          <div class='iv-head'><div class='avatar' aria-hidden='true'>H</div><div><span class='eyebrow'>CFO · Keeper of the Spreadsheet</span><h3>Harsh</h3></div></div>
-          <dl>
-            <div><dt>What are your fixed costs?</dt><dd>$48,000 before we sell anything: $25,000 for molds and tooling, $20,000 for electronics design and safety certification, and $3,000 for launch marketing. They stay the same whether we make 1 bundle or 10,000.</dd></div>
-            <div><dt>And variable costs?</dt><dd>About $18 per bundle: $5.50 bottle, $6.50 smart cap, $4.00 pad, $0.75 packaging and $1.25 shipping. Those rise with every bundle we make.</dd></div>
-            <div><dt>When do you break even?</dt><dd>Each $29.99 sale leaves $11.99 after variable cost. $48,000 ÷ $11.99 is 4,004 bundles.</dd></div>
-            <div><dt>Do you get economies of scale?</dt><dd>Yes. Average fixed cost is $48 a bundle at 1,000 units and $4.80 at 10,000, so average total cost falls from $66 to $22.80.</dd></div>
-          </dl>
-        </article>
-        <article class='iv'>
-          <div class='iv-head'><div class='avatar' aria-hidden='true'>E</div><div><span class='eyebrow'>CTO · Chief Sip Technologist</span><h3>Edward</h3></div></div>
-          <dl>
-            <div><dt>How does Oasis get made?</dt><dd>A contract factory makes the steel bottle. We design the smart cap and the pad, then assemble and test them before they ship.</dd></div>
-            <div><dt>Where do you hit diminishing returns?</dt><dd>At the test station. A second worker on cap assembly nearly doubles output, but with one test station shared, each extra worker after that adds less. The fixed equipment becomes the bottleneck.</dd></div>
-            <div><dt>Why is the app free?</dt><dd>We build it ourselves, and one more user costs almost nothing. 27 of 39 said a $3 a month fee would stop them buying, so charging would cost more hardware sales than it earns.</dd></div>
-          </dl>
-        </article>
-      </div>
+    <div class='vids'>
+      <figure class='vid'>
+        <video controls preload='metadata' playsinline src='interview-1.mp4#t=0.5' aria-label='Executive board interview 1'></video>
+        <figcaption><span class='eyebrow'>Interview 1</span><span>3 min</span></figcaption>
+      </figure>
+      <figure class='vid'>
+        <video controls preload='metadata' playsinline src='interview-2.mp4#t=0.5' aria-label='Executive board interview 2'></video>
+        <figcaption><span class='eyebrow'>Interview 2</span><span>1.5 min</span></figcaption>
+      </figure>
+      <figure class='vid'>
+        <video controls preload='metadata' playsinline src='interview-3.mp4#t=0.5' aria-label='Executive board interview 3'></video>
+        <figcaption><span class='eyebrow'>Interview 3</span><span>1.5 min</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
