@@ -233,6 +233,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .vid figcaption{display:grid;gap:4px;color:var(--muted);font-size:.88rem}
 .vid .vname{font-family:var(--f-display);font-size:1.5rem;color:var(--paper);line-height:1.1}
 .vid .vlen{font-size:.82rem}
+.fig-wide{max-width:860px}
+.fig .fnum{font-family:var(--f-mono);font-weight:500;font-size:.78rem;color:var(--sage);letter-spacing:.06em;margin-right:6px}
+.fig svg text.lab{font-size:12px;font-weight:600}
+.fig-wide svg text{paint-order:stroke;stroke:var(--ink-2);stroke-width:4px;stroke-linejoin:round}
+.fig svg text.axt{font-size:11px;fill:var(--paper)}
 .rcard p b{color:var(--paper);font-weight:500}
 .rcard.good{border-color:color-mix(in srgb,var(--sage) 45%,var(--line))}
 .rcard.warn{border-color:color-mix(in srgb,var(--glow) 45%,var(--line))}
@@ -474,7 +479,7 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     <div class="sec-head">
       <span class="eyebrow">Pricing</span>
       <h2>$29.99 at launch. The app is free.</h2>
-      <p class='lede'>We priced from 39 survey reviews and from what one bundle costs to make. $19.99 brings in the most revenue of the three prices we tested, but at about $18 per bundle it barely covers cost. $29.99 earns the most profit. 27 of 39 said no to a $3 a month subscription, so the app stays free.</p>
+      <p class='lede'>We priced from 39 survey reviews and from what one bundle costs to make. $19.99 brings in the most revenue of the three prices we tested, but at about $18 per bundle it barely covers cost. $29.99 earns the most profit. 27 of 39 said no to a $3 a month subscription, so the app stays free. Smart bottles like HidrateSpark sell for $60 to $80,<sup class='fn'><a href='#src-6'>[6]</a></sup> so our bundle still undercuts them.</p>
     </div>
     <div class='plans'>
       <div class='plan feature'>
@@ -501,7 +506,7 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     <div class="sec-head">
       <span class='eyebrow'>The data · n = 39</span>
       <h2>What 39 students told us.</h2>
-      <p class='lede'>We collected reviews before building anything. Every figure here comes from that survey and every calculation is shown. Numbers in brackets point to the sources at the bottom. How we collected and cleaned the answers is under The survey.</p>
+      <p class='lede'>We collected reviews before building anything.<sup class='fn'><a href='#src-9'>[9]</a></sup> Every figure here comes from that survey and every calculation is shown. Numbers in brackets point to the sources at the bottom. How we collected and cleaned the answers is under The survey.</p>
     </div>
 
     <div class='kpis'>
@@ -515,16 +520,11 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
       <span class='eyebrow'>Demand and elasticity</span>
       <h3>Fewer people buy as the price rises, and revenue falls with them.</h3>
       <p class='lede'>We asked the same 39 people whether they would buy at three prices. The answers trace a demand curve that slopes down.</p>
-      <div class='two'>
-        <figure class='fig'>
-          <svg id='fig-demand' viewBox='0 0 560 300' role='img' aria-label='Demand curve: 28 of 39 would buy at $19.99, 21 at $23.99 and 14 at $29.99'></svg>
-          <figcaption>Each dot is how many of the 39 said they would buy at that price.</figcaption>
-        </figure>
-        <figure class='fig'>
-          <svg id='fig-rev' viewBox='0 0 560 250' role='img' aria-label='Total revenue from the 39 respondents: $559.72 at $19.99, $503.79 at $23.99 and $419.86 at $29.99'></svg>
-          <figcaption>Total revenue is price times buyers. It falls at each higher price.</figcaption>
-        </figure>
-      </div>
+      <figure class='fig fig-wide'>
+        <svg id='fig-demand' viewBox='0 0 640 360' role='img' aria-label='Demand curve through 14 buyers at $29.99, 21 at $23.99 and 28 at $19.99, with total revenue rectangles at $29.99 and $19.99'></svg>
+        <div class='key'><span><i style='background:var(--sage)'></i>Demand (D)</span><span><i style='background:var(--glow);opacity:.5'></i>Total revenue at $29.99</span><span><i style='background:var(--sage);opacity:.3'></i>Total revenue at $19.99</span></div>
+        <figcaption><b class='fnum'>Fig. 1</b> Our demand curve from the 39 survey answers. Each rectangle is total revenue, price × quantity. Cutting the price to $19.99 adds more area on the right than it loses on top, so revenue rises and demand is elastic here.<sup class='fn'><a href='#src-8'>[8]</a> <a href='#src-10'>[10]</a></sup></figcaption>
+      </figure>
       <div class='tbl-wrap'><table>
         <thead><tr><th>Price</th><th class='n'>Buyers (of 39)</th><th class='n'>Share</th><th class='n'>Total revenue</th><th class='n'>Change vs. $19.99</th></tr></thead>
         <tbody>
@@ -539,11 +539,12 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     <div class='sub' id='surplus'>
       <span class='eyebrow'>Consumer surplus</span>
       <h3>Buyers who would pay more than $19.99 keep the difference.</h3>
-      <p class='lede'>We also asked each person for the most they would pay. Consumer surplus is the gap between that maximum and the price, added across buyers. The form offered $0, $10, $25, $40 and $40+ as answers.</p>
+      <p class='lede'>We also asked each person for the most they would pay. Consumer surplus is the gap between that maximum and the price, added across buyers.<sup class='fn'><a href='#src-10'>[10]</a></sup> The form offered $0, $10, $25, $40 and $40+ as answers.</p>
       <div class='two'>
         <figure class='fig'>
           <svg id='fig-cs' viewBox='0 0 560 320' role='img' aria-label='Demand built from each person stated maximum price, with consumer surplus shaded above the $19.99 price'></svg>
           <div class='key'><span><i style='background:var(--sage)'></i>Highest price each person said they would pay</span><span><i style='background:var(--glow)'></i>Yes or no answers at the three tested prices</span><span><i style='background:var(--sage);opacity:.45'></i>Consumer surplus at $19.99</span></div>
+          <figcaption><b class='fnum'>Fig. 2</b> Consumer surplus is the area below what buyers would pay and above the price they actually pay.<sup class='fn'><a href='#src-10'>[10]</a></sup></figcaption>
         </figure>
         <div class='calc'>
           <span class='h'>Consumer surplus at $19.99 · lower bound</span>
@@ -558,30 +559,31 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     <div class='sub' id='related'>
       <span class='eyebrow'>Substitutes, income and complements</span>
       <h3>Related goods and income moved demand the way theory says, mostly.</h3>
-      <p class='lede'>Price is not the only thing that moves demand. When a related good changes price, or when buyers have more income, the whole demand curve shifts. Substitutes are bought instead of each other, so a rival getting pricier should push our demand up. Complements are used together, so a price rise on one should push demand for the other down. A normal good is bought more when income rises. We asked one question to test each idea. The chart shows the substitute and income answers.</p>
-      <figure class='fig'>
-        <svg id='fig-resp' viewBox='0 0 560 170' role='img' aria-label='Stacked bars: effect of a rival app price rise and of a 10 percent income rise on likelihood of buying'></svg>
-        <div class='key'><span><i style='background:var(--sage)'></i>Much more likely</span><span><i style='background:color-mix(in srgb,var(--sage) 55%,var(--ink-2))'></i>Slightly more likely</span><span><i style='background:#4b514b'></i>No change</span><span><i style='background:var(--glow)'></i>Less likely</span></div>
+      <p class='lede'>Price is not the only thing that moves demand. When a related good changes price, or when buyers have more income, the whole demand curve shifts. Substitutes are bought instead of each other, so a rival getting pricier should push our demand up. Complements are used together, so a price rise on one should push demand for the other down. A normal good is bought more when income rises. We asked one question to test each idea.<sup class='fn'><a href='#src-9'>[9]</a> <a href='#src-10'>[10]</a></sup></p>
+      <figure class='fig fig-wide'>
+        <svg id='fig-shift' viewBox='0 0 640 340' role='img' aria-label='Demand shifts: higher income or a pricier rival app shifts demand right from D0 to D1; a $3 a month app fee shifts it left to D2'></svg>
+        <div class='key'><span><i style='background:var(--sage)'></i>D₀ today</span><span><i style='background:var(--paper)'></i>D₁ income rises or rival app gets pricier</span><span><i style='background:var(--glow)'></i>D₂ app costs $3 a month</span></div>
+        <figcaption><b class='fnum'>Fig. 3</b> A change in income or in a related good's price shifts the whole demand curve. The direction of each shift comes from our survey. The size of each shift is illustrative.<sup class='fn'><a href='#src-9'>[9]</a> <a href='#src-10'>[10]</a></sup></figcaption>
       </figure>
       <div class='trio'>
         <div class='rcard'>
           <span class='eyebrow'>Substitutes</span>
           <h3>Rival apps raise our demand, mostly</h3>
-          <p><b>Theory.</b> If a substitute's price rises, demand for ours rises. That is a positive cross-price elasticity.</p>
+          <p><b>Theory.</b> If a substitute's price rises, demand for ours rises. That is a positive cross-price elasticity.<sup class='fn'><a href='#src-10'>[10]</a></sup></p>
           <p><b>What we found.</b> If a focus app like Forest or Freedom doubled its price from $5 to $10, 20 of 39 (51.3%) would be more likely to buy Oasis: 7 much more and 13 slightly more. 9 said no change. But 10 (25.6%) said less likely, the opposite of what theory predicts, so the result leans toward substitutes without being clean.</p>
           <p><b>What it means.</b> Rising app prices help us, so we pitch Oasis as a one-time purchase against a monthly fee. The answers are categories, not quantities, so we report direction and share, not a numeric E<sub>xy</sub>.</p>
         </div>
         <div class='rcard'>
           <span class='eyebrow'>Normal good</span>
           <h3>More income, more demand</h3>
-          <p><b>Theory.</b> For a normal good, more income shifts demand to the right. For an inferior good, it shifts left.</p>
+          <p><b>Theory.</b> For a normal good, more income shifts demand to the right. For an inferior good, it shifts left.<sup class='fn'><a href='#src-10'>[10]</a></sup></p>
           <p><b>What we found.</b> With 10% more disposable income, 24 of 39 (61.5%) would be more likely to buy: 10 much more and 14 slightly more. 11 (28.2%) said no change and 4 (10.3%) said less likely.</p>
           <p><b>What it means.</b> Oasis behaves like a normal good, more a want than a need. Sales should rise when students have more spending money, such as after holidays and birthdays, and dip when budgets are tight.</p>
         </div>
         <div class='rcard'>
           <span class='eyebrow'>Complement</span>
           <h3>A paid app would cost us buyers</h3>
-          <p><b>Theory.</b> If the price of a complement rises, demand for the good it goes with falls.</p>
+          <p><b>Theory.</b> If the price of a complement rises, demand for the good it goes with falls.<sup class='fn'><a href='#src-10'>[10]</a></sup></p>
           <p><b>What we found.</b> 27 of 39 (69.2%) would not buy the bundle if the app cost $3 a month after the first year. Raising the app's price from $0 to $3 would shift our demand sharply left.</p>
           <p><b>What it means.</b> The app stays free and we earn on hardware. Gifting supports that: 24 of 39 (61.5%) would buy Oasis as a gift.</p>
         </div>
@@ -604,7 +606,7 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
       <div class="money-head">
         <span class="eyebrow">The numbers</span>
         <h3>Revenue is not profit</h3>
-        <p class='lede'>The total revenue test picks the lowest tested price, but it ignores what each bundle costs to make. Profit is revenue minus cost. Our costs stay fixed at $18 per bundle and $48,000 up front (see Financials), so pick a selling price to see what changes.</p>
+        <p class='lede'>The total revenue test picks the lowest tested price, but it ignores what each bundle costs to make. The marginal rule fixes that: keep adding buyers only while the extra revenue from each one (marginal revenue, MR) is at least the extra cost (marginal cost, MC).<sup class='fn'><a href='#src-12'>[12]</a></sup> Each bundle costs $18 to make, plus $48,000 up front. Pick a selling price to see what changes.</p>
       </div>
       <div class="money-grid">
         <div><span class='lbl'>Selling price</span><div class='presets' role='group' aria-label='Selling price'><button class='chip' type='button' data-p='19.99' aria-pressed='false'>$19.99</button><button class='chip' type='button' data-p='23.99' aria-pressed='false'>$23.99</button><button class='chip' type='button' data-p='29.99' aria-pressed='true'>$29.99</button></div><p>The three prices we tested.</p></div>
@@ -613,11 +615,11 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
         <div><span class='lbl'>Break-even</span><span class='num' id='beOut'>4,004 bundles</span><p id='beNote'>$48,000 ÷ $11.99 kept per bundle</p></div>
       </div>
       <figure class='fig' style='background:var(--ink)'>
-        <svg id='fig-profit' viewBox='0 0 560 270' role='img' aria-label='Revenue and profit from the 39 respondents at each tested price, with each bundle costing $18'></svg>
-        <div class='key'><span><i style='background:var(--sage);opacity:.35'></i>Revenue</span><span><i style='background:var(--sage)'></i>Profit after $18 per bundle</span></div>
-        <figcaption>From the 39 survey answers. $19.99 brings in the most revenue, but $29.99 leaves the most profit. Profit here is before the $48,000 one-time costs.</figcaption>
+        <svg id='fig-mr' viewBox='0 0 640 330' role='img' aria-label='Marginal revenue of $11.99 per buyer from 14 to 21 buyers and $7.99 from 21 to 28 buyers, both below a marginal cost of $18'></svg>
+        <div class='key'><span><i style='background:var(--sage)'></i>MR per extra buyer</span><span><i style='background:var(--glow)'></i>MC = $18</span><span><i style='background:var(--glow);opacity:.3'></i>Profit lost by adding those buyers</span></div>
+        <figcaption><b class='fnum'>Fig. 4</b> Cutting the price from $29.99 to $23.99 adds 7 buyers and $83.93 of revenue, $11.99 each, but each costs $18 to make. Every step down loses profit, so we stop at 14 buyers and $29.99. Profit here is before the $48,000 one-time costs.<sup class='fn'><a href='#src-12'>[12]</a></sup></figcaption>
       </figure>
-      <p class='note'>Profit depends on cost. $19.99 would earn the most profit only if a bundle cost under $7.99 to make, and $23.99 only between $7.99 and $11.99. Our estimate of $18 is above both, so we launch at $29.99.</p>
+      <p class='note'>Profit depends on cost. $19.99 would earn the most profit only if a bundle cost under $7.99 to make, and $23.99 only between $7.99 and $11.99. Those cutoffs are the two MR values in Fig. 4. Our estimate of $18 is above both, so we launch at $29.99.</p>
 
       <div class='sub fin' id='financials' style='margin-top:40px'>
         <span class='eyebrow'>Financials · planning estimates</span>
@@ -643,10 +645,15 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
               <tr><td>Launch marketing</td><td class='n'>$3,000</td></tr>
               <tr><td>App development (built by our team)</td><td class='n'>$0</td></tr>
               <tr class='tot'><td>Total fixed cost</td><td class='n'>$48,000</td></tr>
-              <tr><td>Break-even: $48,000 ÷ ($29.99 − $18.00)</td><td class='n'>4,004 bundles</td></tr>
+              <tr><td>Break-even: $48,000 ÷ ($29.99 − $18.00)<sup class='fn'><a href='#src-11'>[11]</a></sup></td><td class='n'>4,004 bundles</td></tr>
             </tbody>
           </table></div>
         </div>
+        <figure class='fig fig-wide' style='background:var(--ink)'>
+          <svg id='fig-cost' viewBox='0 0 640 350' role='img' aria-label='Short-run cost curves: AFC falls as output rises, MC and AVC are flat at $18, ATC falls toward $18 and crosses the $29.99 price at 4,004 bundles'></svg>
+          <div class='key'><span><i style='background:var(--paper)'></i>ATC</span><span><i style='background:var(--muted)'></i>AFC</span><span><i style='background:var(--glow)'></i>MC = AVC</span><span><i style='background:var(--sage)'></i>Price $29.99</span></div>
+          <figcaption><b class='fnum'>Fig. 5</b> Our short-run cost curves. Each bundle costs the same $18, so MC and AVC are flat. Spreading the $48,000 fixed cost over more bundles shrinks AFC and pulls ATC down toward $18. ATC crosses the price at 4,004 bundles, our break-even point. Hover the graph to read values.<sup class='fn'><a href='#src-11'>[11]</a></sup></figcaption>
+        </figure>
         
       </div>
     </div>
@@ -658,7 +665,7 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     <div class="sec-head">
       <span class='eyebrow'>The survey · n = 39</span>
       <h2>What we asked and what we found.</h2>
-      <p class='lede'>We described Oasis, then asked about price, related goods, income and the product itself. Questions are shortened here.</p>
+      <p class='lede'>We described Oasis, then asked about price, related goods, income and the product itself. Questions are shortened here.<sup class='fn'><a href='#src-9'>[9]</a></sup></p>
     </div>
     <div class='qgroup'>
       <h3>Price and demand</h3>
@@ -691,7 +698,7 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
       <span class='eyebrow'>Method</span>
       <h3>How we collected and cleaned the answers</h3>
       <ul class='facts'>
-        <li><b>Who.</b> 43 students at one school answered a Google Form. 37 of the 39 we kept mainly study at home.</li>
+        <li><b>Who.</b> 43 students at one school answered a Google Form.<sup class='fn'><a href='#src-9'>[9]</a></sup> 37 of the 39 we kept mainly study at home.</li>
         <li><b>Cleaning.</b> We removed 4 responses with a blank or invalid answer, leaving 39. That is more than double the 15 to 20 the project asks for.</li>
         <li><b>Limits.</b> A small convenience sample: the 71.8% at $19.99 has a margin of error of about 14 points. The phone question was added late, so only 31 answered it. Prices were asked in the order $29.99, $19.99, $23.99.</li>
       </ul>
@@ -789,6 +796,10 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
       <li id='src-6'>MacRumors (April 25, 2022). Report on HidrateSpark smart water bottles sold in Apple stores, listing the PRO STEEL at $80 and the PRO at $60. <a href='https://www.macrumors.com/2022/04/25/hidratespark-smart-water-bottles-apple/'>macrumors.com</a></li>
       <li id='src-7'>Niculescu, M. F., &amp; Wu, D. J. (2014). Economics of free under perpetual licensing: Implications for the software industry. <i>Information Systems Research</i>, 25(1), 173–199. <a href='https://doi.org/10.1287/isre.2013.0508'>doi.org/10.1287/isre.2013.0508</a></li>
       <li id='src-8'>OpenStax. <i>Principles of Economics 3e</i>, sections 5.1 (Price Elasticity of Demand and Price Elasticity of Supply) and 5.3 (Elasticity and Pricing). <a href='https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply'>openstax.org</a></li>
+      <li id='src-9'>Oasis consumer survey (Google Form, November 2026). 43 responses from students at one school, 39 after removing incomplete or invalid answers. Raw responses held by the team.</li>
+      <li id='src-10'>OpenStax. <i>Principles of Economics 3e</i>, sections 3.1 (Demand, Supply, and Equilibrium in Markets for Goods and Services), 3.2 (Shifts in Demand and Supply for Goods and Services) and 3.5 (Demand, Supply, and Efficiency). <a href='https://openstax.org/books/principles-economics-3e/pages/3-2-shifts-in-demand-and-supply-for-goods-and-services'>openstax.org</a></li>
+      <li id='src-11'>OpenStax. <i>Principles of Economics 3e</i>, section 7.3 (Costs in the Short Run). <a href='https://openstax.org/books/principles-economics-3e/pages/7-3-costs-in-the-short-run'>openstax.org</a></li>
+      <li id='src-12'>OpenStax. <i>Principles of Economics 3e</i>, section 8.2 (How Perfectly Competitive Firms Make Output Decisions), on comparing marginal revenue and marginal cost. <a href='https://openstax.org/books/principles-economics-3e/pages/8-2-how-perfectly-competitive-firms-make-output-decisions'>openstax.org</a></li>
     </ol>
   </div>
 </section>
@@ -860,94 +871,156 @@ footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:1
     svg.appendChild(e);
     return e;
   };
-  const axes = (svg, o) => {
+  // Textbook-style plot: L-shaped axes, faint grid, axis titles at the ends
+  const plot = (svg, o) => {
     const sx = v => o.L + (o.W - o.L - o.R) * (v - o.xmin) / (o.xmax - o.xmin);
     const sy = v => o.H - o.B - (o.H - o.T - o.B) * (v - o.ymin) / (o.ymax - o.ymin);
     o.yt.forEach(v => {
-      mk(svg, 'line', {x1: o.L, x2: o.W - o.R, y1: sy(v), y2: sy(v), style: 'stroke:var(--line);stroke-width:1'});
-      mk(svg, 'text', {x: o.L - 8, y: sy(v) + 3, 'text-anchor': 'end'}, '$' + v);
+      if (v !== o.ymin) mk(svg, 'line', {x1: o.L, x2: o.W - o.R, y1: sy(v), y2: sy(v), style: 'stroke:var(--line);stroke-width:1;opacity:.6'});
+      mk(svg, 'text', {x: o.L - 8, y: sy(v) + 3, 'text-anchor': 'end'}, (o.yfmt || (v => '$' + v))(v));
     });
-    o.xt.forEach(v => mk(svg, 'text', {x: sx(v), y: o.H - o.B + 16, 'text-anchor': 'middle'}, v));
+    o.xt.forEach(v => mk(svg, 'text', {x: sx(v), y: o.H - o.B + 16, 'text-anchor': 'middle'}, (o.xfmt || String)(v)));
+    mk(svg, 'path', {d: `M${o.L} ${o.T - 6} V${o.H - o.B} H${o.W - o.R + 6}`, style: 'fill:none;stroke:var(--muted);stroke-width:1.2'});
+    mk(svg, 'text', {x: o.L, y: o.T - 12, class: 'axt'}, o.ytitle);
+    mk(svg, 'text', {x: o.W - o.R, y: o.H - o.B + (o.xtOff || 34), 'text-anchor': 'end', class: 'axt'}, o.xtitle);
     return {sx, sy};
   };
-
-  (() => {
-    const svg = $('fig-demand'), W = 560, H = 300;
-    const a = axes(svg, {W, H, L: 52, R: 16, T: 22, B: 44, xmin: 0, xmax: 40, ymin: 16, ymax: 32, xt: [0, 10, 20, 30, 40], yt: [16, 20, 24, 28, 32]});
-    mk(svg, 'text', {x: 52, y: 12}, 'Price');
-    mk(svg, 'text', {x: 298, y: H - 6, 'text-anchor': 'middle'}, 'Buyers out of 39');
-    mk(svg, 'polyline', {points: Q.map((q, i) => a.sx(q) + ',' + a.sy(P[i])).join(' '), style: 'fill:none;stroke:var(--sage);stroke-width:2'});
-    Q.forEach((q, i) => {
-      const x = a.sx(q), y = a.sy(P[i]);
-      mk(svg, 'circle', {cx: x, cy: y, r: 6, style: 'fill:var(--sage)'});
-      mk(svg, 'text', {x: x + 12, y: y - 18, class: 'hi'}, usd(P[i]));
-      mk(svg, 'text', {x: x + 12, y: y - 6}, q + ' buyers (' + fmt(100 * q / N, 1) + '%)');
-    });
-  })();
-
-  (() => {
-    const svg = $('fig-rev'), W = 560, H = 250;
-    const a = axes(svg, {W, H, L: 52, R: 16, T: 18, B: 36, xmin: 0, xmax: 3, ymin: 0, ymax: 600, xt: [], yt: [0, 200, 400, 600]});
-    P.forEach((p, i) => {
-      const cx = a.sx(i + 0.5), v = p * Q[i];
-      mk(svg, 'rect', {x: cx - 45, y: a.sy(v), width: 90, height: a.sy(0) - a.sy(v), rx: 4, style: 'fill:var(--sage);opacity:' + (i === 0 ? 1 : 0.5)});
-      mk(svg, 'text', {x: cx, y: a.sy(v) - 6, 'text-anchor': 'middle', class: 'hi'}, usd(v));
-      mk(svg, 'text', {x: cx, y: H - 14, 'text-anchor': 'middle'}, usd(p) + ' × ' + Q[i]);
-    });
-  })();
-
-  (() => {
-    const svg = $('fig-cs'), W = 560, H = 320;
-    const a = axes(svg, {W, H, L: 52, R: 16, T: 22, B: 44, xmin: 0, xmax: 39, ymin: 0, ymax: 45, xt: [0, 10, 20, 30, 39], yt: [0, 10, 20, 30, 40]});
-    mk(svg, 'text', {x: 52, y: 12}, 'Price');
-    mk(svg, 'text', {x: 298, y: H - 6, 'text-anchor': 'middle'}, 'Buyers out of 39');
-    mk(svg, 'rect', {x: a.sx(0), y: a.sy(40), width: a.sx(4) - a.sx(0), height: a.sy(19.99) - a.sy(40), style: 'fill:var(--sage);opacity:.45'});
-    mk(svg, 'rect', {x: a.sx(4), y: a.sy(25), width: a.sx(14) - a.sx(4), height: a.sy(19.99) - a.sy(25), style: 'fill:var(--sage);opacity:.45'});
-    mk(svg, 'line', {x1: a.sx(0), x2: a.sx(39), y1: a.sy(19.99), y2: a.sy(19.99), style: 'stroke:var(--paper);stroke-dasharray:4 4;stroke-width:1'});
-    mk(svg, 'text', {x: a.sx(39), y: a.sy(19.99) - 6, 'text-anchor': 'end'}, 'Price $19.99');
-    const pts = [[0, 40], [4, 40], [4, 25], [14, 25], [14, 10], [31, 10], [31, 0], [39, 0]];
-    mk(svg, 'polyline', {points: pts.map(p => a.sx(p[0]) + ',' + a.sy(p[1])).join(' '), style: 'fill:none;stroke:var(--sage);stroke-width:2'});
-    Q.forEach((q, i) => mk(svg, 'circle', {cx: a.sx(q), cy: a.sy(P[i]), r: 5.5, style: 'fill:var(--glow)'}));
-    mk(svg, 'text', {x: a.sx(5), y: a.sy(32), class: 'hi'}, 'Surplus $130.14');
-  })();
-
-  (() => {
-    const svg = $('fig-resp');
-    const rows = [['A rival focus app raises its price from $5 to $10', [7, 13, 9, 10]], ['Your disposable income rises 10%', [10, 14, 11, 4]]];
-    const fills = ['var(--sage)', 'color-mix(in srgb,var(--sage) 55%,var(--ink-2))', '#4b514b', 'var(--glow)'];
-    const inks = ['#0b0c0b', '#0b0c0b', '#e9ebe4', '#0b0c0b'];
-    rows.forEach((r, i) => {
-      const y = 40 + i * 76;
-      let x = 16;
-      mk(svg, 'text', {x: 16, y: y - 12, class: 'hi'}, r[0]);
-      r[1].forEach((c, j) => {
-        const w = 528 * c / N;
-        mk(svg, 'rect', {x: x, y: y, width: w - 2, height: 30, rx: 4, style: 'fill:' + fills[j]});
-        mk(svg, 'text', {x: x + (w - 2) / 2, y: y + 19, 'text-anchor': 'middle', style: 'fill:' + inks[j]}, c);
-        x += w;
-      });
-    });
-  })();
-
-  const prof = $('fig-profit'), C = 18, FIXED = 48000;
-  const drawProfit = sel => {
-    prof.innerHTML = '';
-    const W = 560, H = 270;
-    const a = axes(prof, {W, H, L: 52, R: 16, T: 18, B: 40, xmin: 0, xmax: 3, ymin: 0, ymax: 600, xt: [], yt: [0, 200, 400, 600]});
-    P.forEach((p, i) => {
-      const cx = a.sx(i + 0.5), rev = p * Q[i], pr = (p - C) * Q[i], on = i === sel;
-      mk(prof, 'rect', {x: cx - 52, y: a.sy(rev), width: 48, height: a.sy(0) - a.sy(rev), rx: 4, style: 'fill:var(--sage);opacity:' + (on ? .35 : .15)});
-      mk(prof, 'text', {x: cx - 28, y: a.sy(rev) - 6, 'text-anchor': 'middle'}, usd(rev));
-      mk(prof, 'rect', {x: cx + 4, y: a.sy(pr), width: 48, height: a.sy(0) - a.sy(pr), rx: 4, style: 'fill:var(--sage);opacity:' + (on ? 1 : .45)});
-      mk(prof, 'text', {x: cx + 28, y: a.sy(pr) - 6, 'text-anchor': 'middle', class: 'hi'}, usd(pr));
-      mk(prof, 'text', {x: cx, y: H - 16, 'text-anchor': 'middle', class: on ? 'hi' : ''}, usd(p) + ' \u00b7 ' + Q[i] + ' buyers');
-    });
+  const line = (svg, pts, style) => mk(svg, 'polyline', {points: pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), style: 'fill:none;' + style});
+  const drop = (svg, a, x, y, x0, y0) => {
+    mk(svg, 'line', {x1: a.sx(x), y1: a.sy(y), x2: a.sx(x), y2: a.sy(y0), style: 'stroke:var(--muted);stroke-dasharray:3 4;stroke-width:1'});
+    mk(svg, 'line', {x1: a.sx(x), y1: a.sy(y), x2: a.sx(x0), y2: a.sy(y), style: 'stroke:var(--muted);stroke-dasharray:3 4;stroke-width:1'});
   };
+  const label = (svg, x, y, text, color, anchor) => mk(svg, 'text', {x, y, class: 'lab', 'text-anchor': anchor || 'start', style: 'fill:' + color}, text);
+  const arrow = (svg, x1, y1, x2, y2, color) => {
+    mk(svg, 'line', {x1, y1, x2, y2, style: `stroke:${color};stroke-width:1.5`});
+    const ang = Math.atan2(y2 - y1, x2 - x1), s = 7;
+    mk(svg, 'path', {d: `M${x2} ${y2} L${x2 - s * Math.cos(ang - .45)} ${y2 - s * Math.sin(ang - .45)} L${x2 - s * Math.cos(ang + .45)} ${y2 - s * Math.sin(ang + .45)} Z`, style: 'fill:' + color});
+  };
+
+  // Fig. 1: demand curve with total revenue rectangles
+  (() => {
+    const svg = $('fig-demand'), W = 640, H = 360;
+    const a = plot(svg, {W, H, L: 56, R: 40, T: 36, B: 50, xmin: 0, xmax: 36, ymin: 0, ymax: 35, xt: [0, 7, 14, 21, 28, 35], yt: [0, 10, 20, 30], ytitle: 'Price (P)', xtitle: 'Quantity: buyers out of 39 (Q)'});
+    mk(svg, 'rect', {x: a.sx(0), y: a.sy(19.99), width: a.sx(28) - a.sx(0), height: a.sy(0) - a.sy(19.99), style: 'fill:var(--sage);opacity:.16;stroke:var(--sage);stroke-opacity:.6;stroke-dasharray:4 3'});
+    mk(svg, 'rect', {x: a.sx(0), y: a.sy(29.99), width: a.sx(14) - a.sx(0), height: a.sy(0) - a.sy(29.99), style: 'fill:var(--glow);opacity:.2'});
+    label(svg, a.sx(1), a.sy(27), 'TR at $29.99', 'var(--glow)');
+    mk(svg, 'text', {x: a.sx(1), y: a.sy(27) + 15}, '14 × $29.99 = $419.86');
+    label(svg, a.sx(15), a.sy(6), 'TR at $19.99', 'var(--sage)');
+    mk(svg, 'text', {x: a.sx(15), y: a.sy(6) + 15}, '28 × $19.99 = $559.72');
+    const dpts = [[9, 29.99 + 5 * 6 / 7], [14, 29.99], [21, 23.99], [28, 19.99], [33, 19.99 - 5 * 4 / 7]];
+    line(svg, dpts.map(p => [a.sx(p[0]), a.sy(p[1])]), 'stroke:var(--sage);stroke-width:2.4');
+    label(svg, a.sx(33) + 6, a.sy(dpts[4][1]) + 4, 'D', 'var(--sage)');
+    Q.forEach((q, i) => {
+      if (i !== 1) drop(svg, a, q, P[i], 0, 0);
+      mk(svg, 'circle', {cx: a.sx(q), cy: a.sy(P[i]), r: 5, style: 'fill:var(--ink);stroke:var(--paper);stroke-width:2'});
+      mk(svg, 'text', {x: a.sx(q) + 9, y: a.sy(P[i]) - 9, class: 'hi'}, usd(P[i]) + ' · ' + q);
+    });
+  })();
+
+  // Fig. 2: consumer surplus from stated maximum prices
+  (() => {
+    const svg = $('fig-cs'), W = 560, H = 330;
+    const a = plot(svg, {W, H, L: 52, R: 30, T: 36, B: 50, xmin: 0, xmax: 39, ymin: 0, ymax: 45, xt: [0, 10, 20, 30, 39], yt: [0, 10, 20, 30, 40], ytitle: 'Price (P)', xtitle: 'Buyers out of 39 (Q)'});
+    mk(svg, 'rect', {x: a.sx(0), y: a.sy(40), width: a.sx(4) - a.sx(0), height: a.sy(19.99) - a.sy(40), style: 'fill:var(--sage);opacity:.38'});
+    mk(svg, 'rect', {x: a.sx(4), y: a.sy(25), width: a.sx(14) - a.sx(4), height: a.sy(19.99) - a.sy(25), style: 'fill:var(--sage);opacity:.38'});
+    mk(svg, 'line', {x1: a.sx(0), x2: a.sx(39), y1: a.sy(19.99), y2: a.sy(19.99), style: 'stroke:var(--paper);stroke-width:1.4'});
+    label(svg, a.sx(39), a.sy(19.99) - 7, 'P = $19.99', 'var(--paper)', 'end');
+    const pts = [[0, 40], [4, 40], [4, 25], [14, 25], [14, 10], [31, 10], [31, 0], [39, 0]];
+    line(svg, pts.map(p => [a.sx(p[0]), a.sy(p[1])]), 'stroke:var(--sage);stroke-width:2.4');
+    label(svg, a.sx(31) + 6, a.sy(10) - 7, 'D (stated max)', 'var(--sage)');
+    Q.forEach((q, i) => mk(svg, 'circle', {cx: a.sx(q), cy: a.sy(P[i]), r: 5, style: 'fill:var(--glow)'}));
+    label(svg, a.sx(5), a.sy(33), 'CS ≥ $130.14', 'var(--paper)');
+  })();
+
+  // Fig. 3: shifts in demand (direction from survey, size illustrative)
+  (() => {
+    const svg = $('fig-shift'), W = 640, H = 340;
+    const a = plot(svg, {W, H, L: 56, R: 40, T: 36, B: 50, xmin: 0, xmax: 42, ymin: 16, ymax: 38, xt: [], yt: [], ytitle: 'Price (P)', xtitle: 'Quantity (Q)'});
+    const d = (q, s) => 29.99 - (q - s - 14) * (10 / 14);
+    const curve = (s, color, dash, name) => {
+      const q0 = Math.max(6 + s, 0.5), q1 = 30 + s;
+      line(svg, [[a.sx(q0), a.sy(d(q0, s))], [a.sx(q1), a.sy(d(q1, s))]], `stroke:${color};stroke-width:2.4;${dash ? 'stroke-dasharray:7 5' : ''}`);
+      label(svg, a.sx(q1) + 6, a.sy(d(q1, s)) + 4, name, color);
+    };
+    curve(-8, 'var(--glow)', true, 'D₂');
+    curve(0, 'var(--sage)', false, 'D₀');
+    curve(7, 'var(--paper)', true, 'D₁');
+    const y = a.sy(25);
+    const xAt = s => a.sx(14 + s + (29.99 - 25) * 14 / 10);
+    arrow(svg, xAt(0) + 6, y, xAt(7) - 6, y, 'var(--paper)');
+    arrow(svg, xAt(0) - 6, y + 18, xAt(-8) + 6, y + 18, 'var(--glow)');
+    mk(svg, 'text', {x: xAt(0) + 6, y: y - 10, class: 'hi'}, 'Income ↑ or rival app price ↑');
+    mk(svg, 'text', {x: xAt(-8) - 10, y: y + 22, 'text-anchor': 'end', style: 'fill:var(--glow)'}, 'App costs $3/mo');
+  })();
+
+  // Fig. 4: marginal revenue vs marginal cost between the tested prices
+  const C = 18, FIXED = 48000;
+  const drawMR = sel => {
+    const svg = $('fig-mr'); svg.innerHTML = '';
+    const W = 640, H = 330;
+    const a = plot(svg, {W, H, L: 56, R: 40, T: 36, B: 62, xtOff: 52, xmin: 0, xmax: 32, ymin: 0, ymax: 22, xt: [0, 7, 14, 21, 28], yt: [0, 6, 12, 18], ytitle: '$ per buyer', xtitle: 'Buyers out of 39 (Q)'});
+    const steps = [[14, 21, 11.99], [21, 28, 7.99]];
+    steps.forEach(([q0, q1, mr]) => {
+      mk(svg, 'rect', {x: a.sx(q0), y: a.sy(C), width: a.sx(q1) - a.sx(q0), height: a.sy(mr) - a.sy(C), style: 'fill:var(--glow);opacity:.22'});
+      mk(svg, 'text', {x: (a.sx(q0) + a.sx(q1)) / 2, y: (a.sy(C) + a.sy(mr)) / 2 + 4, 'text-anchor': 'middle', class: 'hi'}, '−' + usd((C - mr) * (q1 - q0)));
+      line(svg, [[a.sx(q0), a.sy(mr)], [a.sx(q1), a.sy(mr)]], 'stroke:var(--sage);stroke-width:2.6');
+      mk(svg, 'text', {x: (a.sx(q0) + a.sx(q1)) / 2, y: a.sy(mr) + 16, 'text-anchor': 'middle'}, 'MR ' + usd(mr));
+    });
+    line(svg, [[a.sx(14), a.sy(11.99)], [a.sx(14), a.sy(11.99)], [a.sx(21), a.sy(11.99)], [a.sx(21), a.sy(7.99)]], 'stroke:var(--sage);stroke-width:1;stroke-dasharray:2 3');
+    line(svg, [[a.sx(0), a.sy(C)], [a.sx(31), a.sy(C)]], 'stroke:var(--glow);stroke-width:2.4');
+    label(svg, a.sx(31), a.sy(C) - 8, 'MC = $18', 'var(--glow)', 'end');
+    const q = Q[sel];
+    mk(svg, 'line', {x1: a.sx(q), x2: a.sx(q), y1: a.sy(0), y2: a.sy(21), style: 'stroke:var(--paper);stroke-width:1.2;stroke-dasharray:4 3'});
+    mk(svg, 'text', {x: a.sx(q) + (q === 28 ? -6 : 6), y: a.sy(20.5), 'text-anchor': q === 28 ? 'end' : 'start', class: 'hi'}, 'At ' + usd(P[sel]) + ': ' + q + ' buyers');
+    [[14, '$29.99'], [21, '$23.99'], [28, '$19.99']].forEach(([x, p]) => mk(svg, 'text', {x: a.sx(x), y: a.sy(0) + 30, 'text-anchor': 'middle', style: 'fill:var(--sage)'}, p));
+    mk(svg, 'text', {x: a.sx(0), y: a.sy(0) + 30, style: 'fill:var(--sage)'}, 'price →');
+  };
+
+  // Fig. 5: short-run cost curves with hover readout
+  (() => {
+    const svg = $('fig-cost'), W = 640, H = 350;
+    const o = {W, H, L: 56, R: 40, T: 36, B: 50, xmin: 0, xmax: 12000, ymin: 0, ymax: 70, xt: [0, 2000, 4000, 6000, 8000, 10000, 12000], yt: [0, 10, 20, 30, 40, 50, 60, 70], xfmt: v => v ? (v / 1000) + 'k' : '0', ytitle: '$ per bundle', xtitle: 'Bundles made (Q)'};
+    const a = plot(svg, o);
+    const span = (f, q0) => { const pts = []; for (let q = q0; q <= 11800; q += 60) pts.push([a.sx(q), a.sy(f(q))]); return pts; };
+    const afc = q => FIXED / q, atc = q => C + FIXED / q;
+    mk(svg, 'path', {d: 'M' + span(atc, 4004).map(p => p.join(' ')).join(' L') + ` L${a.sx(11800)} ${a.sy(29.99)} L${a.sx(4004)} ${a.sy(29.99)} Z`, style: 'fill:var(--sage);opacity:.12'});
+    line(svg, [[a.sx(0), a.sy(29.99)], [a.sx(11800), a.sy(29.99)]], 'stroke:var(--sage);stroke-width:2');
+    label(svg, a.sx(11800), a.sy(29.99) - 8, 'P = $29.99', 'var(--sage)', 'end');
+    line(svg, [[a.sx(0), a.sy(C)], [a.sx(11800), a.sy(C)]], 'stroke:var(--glow);stroke-width:2.2');
+    label(svg, a.sx(11800), a.sy(C) + 18, 'MC = AVC = $18', 'var(--glow)', 'end');
+    line(svg, span(afc, 690), 'stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4');
+    label(svg, a.sx(1500) + 6, a.sy(afc(1500)) - 6, 'AFC', 'var(--muted)');
+    line(svg, span(atc, 930), 'stroke:var(--paper);stroke-width:2.4');
+    label(svg, a.sx(1700) + 8, a.sy(atc(1700)) - 6, 'ATC', 'var(--paper)');
+    drop(svg, a, 4004, 29.99, 0, 0);
+    mk(svg, 'circle', {cx: a.sx(4004), cy: a.sy(29.99), r: 5, style: 'fill:var(--ink);stroke:var(--paper);stroke-width:2'});
+    mk(svg, 'text', {x: a.sx(4004) + 8, y: a.sy(29.99) - 10, class: 'hi'}, 'Break-even: 4,004');
+    mk(svg, 'text', {x: a.sx(9600), y: a.sy(27.2), 'text-anchor': 'middle', class: 'hi'}, 'Profit per bundle = P − ATC');
+    const g = mk(svg, 'g', {style: 'display:none;pointer-events:none'});
+    const vl = mk(g, 'line', {y1: a.sy(70), y2: a.sy(0), style: 'stroke:var(--paper);stroke-width:1;opacity:.5'});
+    const dot = mk(g, 'circle', {r: 4, style: 'fill:var(--paper)'});
+    const tb = mk(g, 'rect', {width: 196, height: 50, rx: 6, style: 'fill:var(--ink-2);stroke:var(--line)'});
+    const t1 = mk(g, 'text', {class: 'hi'}), t2 = mk(g, 'text', {});
+    const move = ev => {
+      const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width;
+      const q = Math.round(((x - o.L) / (W - o.L - o.R) * o.xmax) / 50) * 50;
+      if (q < 930 || q > 11800) { g.style.display = 'none'; return; }
+      g.style.display = '';
+      const px = a.sx(q), py = a.sy(atc(q)), bx = px + 210 > W ? px - 206 : px + 10;
+      vl.setAttribute('x1', px); vl.setAttribute('x2', px);
+      dot.setAttribute('cx', px); dot.setAttribute('cy', py);
+      tb.setAttribute('x', bx); tb.setAttribute('y', o.T);
+      t1.setAttribute('x', bx + 10); t1.setAttribute('y', o.T + 20); t1.textContent = 'Q = ' + q.toLocaleString('en-US') + ' bundles';
+      t2.setAttribute('x', bx + 10); t2.setAttribute('y', o.T + 38); t2.textContent = 'ATC ' + usd(atc(q)) + ' · AFC ' + usd(afc(q));
+    };
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerleave', () => { g.style.display = 'none'; });
+  })();
 
   let sel = 2;
   const render = () => {
     const p = P[sel], q = Q[sel], m = p - C;
-    drawProfit(sel);
+    drawMR(sel);
     $('revOut').textContent = usd(p * q);
     $('revNote').textContent = q + ' of 39 buy at ' + usd(p);
     $('profOut').textContent = usd(m * q);
